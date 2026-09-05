@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rhythm_tweezers/src/domain/rhythm/cue_tone_sequence.dart';
-import 'package:rhythm_tweezers/src/domain/rhythm/rhythm_chart.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/domain/cue_tone_sequence.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
 
 void main() {
   test('pluck tones rise on adjacent ticks and reset after an empty tick', () {

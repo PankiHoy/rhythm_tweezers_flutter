@@ -1,78 +1,113 @@
 # Architecture
 
-The game keeps deterministic rules separate from Flutter and audio plugins.
+The codebase uses feature-first MVVM with domain and infrastructure boundaries.
+It follows Flutter's current separation-of-concerns guidance while keeping the
+rhythm loop smaller than a generic state-management framework would make it.
 
-## Layers
+## Dependency direction
 
-- `application/ports`: interfaces used by orchestration. A future file picker or
-  downloaded custom level can replace the bundled source without changing the
-  controller or domain.
-- `bootstrap`: the single composition root that binds production chart/audio
-  adapters and injects a controller factory into the widget tree.
-- `domain/rhythm`: immutable chart and piecewise tempo timeline.
-- `domain/game`: tap judgement, cue lifecycle, score, and timing windows.
-- `data/riq`: direct parsing of packed Megamix `C00.bin` Tickflow/tempo data,
-  plus conversion of Heaven Studio RIQ JSON into the same domain chart.
-- `services/audio`: immutable cue manifest and one native mixer/clock for music
-  and preloaded SFX.
-- `presentation/game`: one frame ticker and gameplay orchestration. Widgets,
-  decoded-asset ownership, overlays, and the custom painter are separate
-  components. Presentation imports no concrete chart/audio adapters.
+```text
+presentation -> application -> domain
+       ^               ^
+       |               |
+ composition root -> infrastructure
+```
 
-Controller state is externally read-only. Rendering receives a
-`GameSessionView`, while all judgement and lifecycle mutations stay inside the
-controller and `GameSession` aggregate. Chart and section constructors make
-defensive unmodifiable copies of their collections so parsing, audio
-scheduling, and rendering always observe the same level snapshot.
+- `app` owns the root widget and `go_router` route table. New menu, library,
+  and settings routes belong here, not inside gameplay.
+- `bootstrap` is the composition root. It is the only place where production
+  adapters are selected and injected.
+- `features/*/domain` contains immutable models and deterministic rules.
+- `features/*/application` contains ports and orchestration utilities.
+- `features/*/presentation` contains screens, view models, widgets, and the
+  allocation-conscious canvas renderer.
+- `infrastructure` implements ports with SoLoud, packed C00/RIQ parsing,
+  SharedPreferences, and developer logging.
 
-## Runtime invariants
+Domain and application code never import plugin implementations. Tests replace
+every port with a small fake. Adding an imported-level repository, cloud library,
+or crash-reporting adapter does not change gameplay rules.
 
-There is no timer per cue and no delayed callback used for gameplay. The screen
-owns one Flutter ticker for visuals only. Each frame derives beat position from
-a monotonic clock and applies a small correction from the native song head.
-Pointer-down events read that native head directly, so a delayed Flutter frame
-cannot alter judgement.
+`RhythmLevelRepository` returns one coherent immutable package: level identity,
+chart, and audio source. Bundled assets and future sandboxed local files use the
+same port, so music cannot accidentally remain hardcoded while only the chart is
+swapped.
 
-The ticker runs only during the `playing` phase. Loading, count-in, pause,
-results, and errors leave the frame scheduler idle. The overlay listens to a
-small phase/count-in/error signature, while the stage repaints directly through
-`CustomPainter`; per-frame controller notifications therefore do not rebuild
-the overlay widget tree.
+## State and listener ownership
 
-The archive owns the complete tempo map; the engine has no fallback BPM. Tempo
-changes may occur at any beat, including inside a section. `BeatTimeline`
-integrates each tempo segment when converting in either direction, so event
-positions, animation, judgement, and tick lengths all follow the authored map.
-For Megamix levels, the loader reads `C00.bin` itself, locates its packed game
-and tempo pointers, finds the real music-play operation, and rebases every
-Tickflow event against that operation. A JSON timing offset is never consulted.
+`GameplayViewModel` deliberately does not extend `ChangeNotifier`. It exposes
+two channels with different frequencies:
 
-The chart owns its smallest rhythmic grid as `tickBeats`. The parser reads it
-when supplied and otherwise infers it from section-local cue offsets. During
-preload, all audio assets are decoded once. The chart is compiled into one
-ordered audio manifest. SoLoud receives each upcoming event ahead of time as an
-absolute timestamp on the same native clock as the song, with a sample-accurate
-one-tick stop. Normal levels are scheduled completely before playback, so no
-audio timer runs during gameplay. An oversized-chart fallback uses a lightweight
-rolling horizon without creating one native voice for the entire level. No
-seek, decode, timer, or SFX launch happens in the Flutter frame loop.
+- `uiState` is a `ValueListenable<GameplayUiState>` for loading, READY/GO,
+  pause, result, and typed failure transitions. Overlay widgets rebuild only
+  when this coarse state changes.
+- `frameRepaint` is a frame-only `Listenable`. `CustomPainter` consumes it
+  directly, so a 60/120 Hz game frame does not rebuild the widget tree.
 
-The parser copies every hair event from a `simple interval` into a target event
-offset by the interval's length. A long hair starts on pointer-down and is
-completed by the rhythm clock two authored ticks later if the pointer remains
-held; pointer-up before that point records a miss. The pincer freezes visually
-during the hold's travel axis while pulling radially outward for two ticks,
-then catches up over one authored tick without pausing or modifying the rhythm
-clock.
+`GameplayScreen` owns one view model, one ticker, and lifecycle observation.
+All listeners are removed and all native audio resources are disposed with the
+route. Future screens own their own view models, so adding routes does not add
+listeners to the gameplay frame loop.
 
-If a frame stalls across several events, gameplay state advances through every
-crossed cue while audio continues independently on its native schedule. Pause
-cancels future voices; resume creates a fresh song anchor and reschedules only
-the not-yet-crossed part of the manifest.
+## Rhythm timing model
 
-The current packed chart does not author Remember-cover commands. A sparse
-fallback sequence is therefore generated once at the start of each run, never
-inside the frame loop. It leaves the opening sections visible, separates every
-covered section by one to three clear sections, and alternates full two-leaf
-covers with partial left/right covers. The entrance is measured in beat-space
-and finishes exactly at the section's response phase.
+A beat is musical chart space. Its wall-clock length is derived from the tempo
+map: at 120 BPM one beat is 500 ms, while at 240 BPM it is 250 ms. A frame is
+only one display refresh (for example about 16.67 ms at 60 Hz or 8.33 ms at
+120 Hz). Gameplay rules are expressed in beats and converted through
+`BeatTimeline`; they never count rendered frames.
+
+The native SoLoud song head is authoritative. Pointer input reads that position
+directly, adds the persisted user calibration offset, and passes the result to
+`GameSession`. Calibration therefore changes judgement only; it cannot shift
+music, hair growth, the pincer, or scheduled effects.
+
+For smooth rendering, `GameplayClock` interpolates with a monotonic stopwatch.
+Every eighth frame it compares its estimate with the native song head. Drift
+under 24 ms is corrected gradually; larger discontinuities snap to audio. This
+clock is visual only and cannot influence judgement. The native clock is read
+only on those correction frames; input still performs one immediate native read
+so judgement never waits for a rendered frame.
+
+There is no timer per cue. The chart is compiled into an ordered native audio
+schedule before playback. The frame loop does constant-size work: update one
+clock, advance cue state, and repaint one canvas. Asset decode, chart parse,
+route construction, preference I/O, and audio preparation all happen outside
+the active game loop. Miss expiry returns a scalar signal instead of allocating
+a result list every frame, section-final cue lookup is precomputed, and the
+static background is isolated from the changing gameplay canvas.
+
+Remember-cover eligibility is also compiled before playback. Each section is
+split by its authored visual progress: a side is coverable only when it contains
+at least three hairs. Empty and sparse sections are never covered, and a full
+cover degrades to the only meaningful side when just one half qualifies. The
+renderer performs a single map lookup and no hair counting while playing.
+
+## Chart ownership and validation
+
+The archive owns tempo, section boundaries, cue timing, hold duration, and end
+position. `BeatTimeline` supports tempo changes inside sections. Packed C00
+charts are rebased against their actual music-play command, not a hardcoded
+offset. JSON RIQ input is bounded and validated before conversion; malformed or
+oversized input becomes a typed level-load failure instead of partially starting
+a session.
+
+`RhythmChart`, `RhythmSection`, and their collections are immutable snapshots.
+The same snapshot feeds scheduling, judgement, and rendering, preventing one
+subsystem from observing a modified chart.
+
+## Naming
+
+Dart files use `lower_snake_case.dart`; types use `UpperCamelCase`; members and
+locals use `lowerCamelCase`; private declarations start with `_`. File and class
+names therefore differ only in syntax: `gameplay_view_model.dart` contains
+`GameplayViewModel`. This is the Dart/Flutter convention and keeps imports
+portable across case-sensitive filesystems.
+
+## Failure handling
+
+Expected startup failures are represented by `GameplayFailure` subtypes and
+shown as stable user-facing messages. Their original error and stack trace go
+through `AppLogger`. Framework and platform-zone failures are also forwarded to
+that port. Production crash reporting can replace the logger adapter in the
+composition root without leaking a vendor SDK into features.

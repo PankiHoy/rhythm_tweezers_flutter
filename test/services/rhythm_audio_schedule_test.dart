@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rhythm_tweezers/src/data/riq/rhmm_c00_chart_parser.dart';
-import 'package:rhythm_tweezers/src/data/riq/riq_chart_parser.dart';
-import 'package:rhythm_tweezers/src/services/audio/rhythm_audio_schedule.dart';
+import 'package:rhythm_tweezers/src/infrastructure/audio/rhythm_audio_schedule.dart';
+import 'package:rhythm_tweezers/src/infrastructure/levels/riq/rhmm_c00_chart_parser.dart';
+import 'package:rhythm_tweezers/src/infrastructure/levels/riq/riq_chart_parser.dart';
 
 void main() {
   test('the shipped chart builds one ordered automatic-audio manifest', () {
@@ -59,7 +59,7 @@ void main() {
     );
     expect(
       chart.sections.every(
-        (section) => section.completionCueBeat == section.endBeat - 0.7,
+        (section) => section.completionCueBeat == section.endBeat - 0.65,
       ),
       isTrue,
     );

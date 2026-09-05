@@ -1,7 +1,10 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'src/app.dart';
+import 'src/app/navigation/app_router.dart';
+import 'src/app/rhythm_tweezers_app.dart';
 import 'src/bootstrap/app_composition.dart';
 
 Future<void> main() async {
@@ -11,8 +14,25 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  const composition = AppComposition();
-  runApp(
-    RhythmTweezersApp(createGameController: composition.createGameController),
+  final composition = AppComposition.production();
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    composition.logger.error(
+      'Uncaught Flutter framework error',
+      error: details.exception,
+      stackTrace: details.stack,
+    );
+  };
+  PlatformDispatcher.instance.onError = (error, stackTrace) {
+    composition.logger.error(
+      'Uncaught platform error',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return true;
+  };
+  final appRouter = AppRouter(
+    createGameplayViewModel: composition.createGameplayViewModel,
   );
+  runApp(RhythmTweezersApp(router: appRouter.router));
 }

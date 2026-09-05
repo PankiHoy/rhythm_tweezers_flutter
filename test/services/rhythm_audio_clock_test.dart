@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rhythm_tweezers/src/services/audio/rhythm_audio_clock.dart';
+import 'package:rhythm_tweezers/src/infrastructure/audio/rhythm_audio_clock.dart';
 
 void main() {
   group('RhythmAudioClockAnchor', () {

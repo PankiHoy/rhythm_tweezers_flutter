@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rhythm_tweezers/src/services/audio/pluck_tone_voice.dart';
+import 'package:rhythm_tweezers/src/infrastructure/audio/pluck_tone_voice.dart';
 
 void main() {
   test('a run longer than eight samples keeps the eighth tone', () {

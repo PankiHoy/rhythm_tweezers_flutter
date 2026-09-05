@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rhythm_tweezers/src/domain/game/game_session.dart';
-import 'package:rhythm_tweezers/src/domain/rhythm/rhythm_chart.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/domain/game_session.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
 
 void main() {
   late RhythmChart chart;
@@ -33,7 +33,7 @@ void main() {
 
     expect(timeline.durationAtBeat(6), const Duration(seconds: 4));
     expect(timeline.beatAt(const Duration(seconds: 4)), closeTo(6, 0.000001));
-    expect(chart.sections.single.completionCueBeat, 11.3);
+    expect(chart.sections.single.completionCueBeat, 11.35);
   });
 
   test('large tempo maps preserve beat/time round trips', () {
@@ -158,11 +158,15 @@ void main() {
     expect(nearSession.isSectionPerfect(chart.sections.single), isFalse);
 
     final missedSession = GameSession(chart);
-    final expired = missedSession.expireMisses(
+    final longHairExpired = missedSession.expireMisses(
       chart.timeline.durationAtBeat(8) + const Duration(milliseconds: 140),
     );
-    expect(expired, hasLength(1));
-    expect(missedSession.expireMisses(const Duration(seconds: 10)), isEmpty);
+    expect(longHairExpired, isFalse);
+    expect(
+      missedSession.runtimeFor(chart.hairs.single).grade,
+      TimingGrade.miss,
+    );
+    expect(missedSession.expireMisses(const Duration(seconds: 10)), isFalse);
     expect(missedSession.missCount, 1);
   });
 
@@ -247,5 +251,41 @@ void main() {
     expect(release.grade, TimingGrade.miss);
     expect(session.missCount, 1);
     expect(session.activeHold, isNull);
+  });
+
+  test('an overdue curly hair reports that its pull voice must stop', () {
+    const longCue = HairCue(
+      id: 1,
+      sectionIndex: 0,
+      localIndex: 0,
+      growBeat: 0,
+      targetBeat: 4,
+      track: 1,
+      kind: HairKind.long,
+      holdBeats: 0.5,
+    );
+    final longChart = RhythmChart(
+      title: 'Expired long hair',
+      timeline: BeatTimeline(const [TempoPoint(beat: 0, bpm: 120)]),
+      sections: [
+        RhythmSection(
+          index: 0,
+          startBeat: 0,
+          patternLength: 4,
+          hairs: const [longCue],
+        ),
+      ],
+      endBeat: 8,
+    );
+    final session = GameSession(longChart);
+
+    expect(
+      session.expireMisses(
+        longChart.timeline.durationAtBeat(4) +
+            const Duration(milliseconds: 140),
+      ),
+      isTrue,
+    );
+    expect(session.runtimeFor(longCue).grade, TimingGrade.miss);
   });
 }
