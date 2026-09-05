@@ -32,10 +32,13 @@ linter:
   # producing the lint.
   rules:
     avoid_dynamic_calls: true
+    avoid_void_async: true
     cancel_subscriptions: true
     close_sinks: true
     depend_on_referenced_packages: true
     directives_ordering: true
+    discarded_futures: true
+    only_throw_errors: true
     unawaited_futures: true
 
 # Additional information about this file can be found at

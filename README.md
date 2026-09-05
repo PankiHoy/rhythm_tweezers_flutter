@@ -2,9 +2,9 @@
 
 # Rhythm Tweezers
 
-**A timing-first Rhythm Tweezers prototype built with Flutter.**
+**A timing-first Rhythm Tweezers game architecture built with Flutter.**
 
-![Flutter](https://img.shields.io/badge/Flutter-3.35%2B-02569B?logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.47.2-02569B?logo=flutter&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android-222222)
 ![Orientation](https://img.shields.io/badge/orientation-landscape-8A2BE2)
 ![Status](https://img.shields.io/badge/status-MVP-f49d37)
@@ -71,17 +71,21 @@ More detail is available in [the architecture notes](docs/architecture.md).
 
 ```text
 lib/src/
+├── app/             # Material app and route table
 ├── bootstrap/       # Composition root and production dependency wiring
-├── application/     # Ports used by the application layer
-├── domain/          # Beat timeline, chart entities, and judgement rules
-├── data/            # RIQ and Megamix chart adapters
-├── services/audio/  # Native clock, scheduling, and SoLoud implementation
-└── presentation/    # Controller, widgets, geometry, and sprite renderer
+├── core/            # Cross-feature diagnostics contracts
+├── features/
+│   ├── gameplay/    # Application, domain, and presentation layers
+│   ├── levels/      # Level/chart/audio package and repository port
+│   └── settings/    # Persisted gameplay calibration
+└── infrastructure/  # SoLoud, RIQ, logging, and preferences adapters
 ```
 
-Concrete adapters are bound only in the composition root. The game controller
-receives abstractions through constructor injection, exposes read-only state to
-the UI, and owns all session mutations.
+Concrete adapters are bound only in the composition root. The gameplay view
+model receives abstractions through constructor injection, exposes separate
+low-frequency UI state and frame repaint signals, and owns all session
+mutations. Navigation is route-based so menu, library, and settings features can
+be added without coupling them to gameplay.
 
 ## Run locally
 
@@ -117,8 +121,17 @@ sprite-stage rendering.
 ## Current scope
 
 This repository is an MVP with one bundled level and no level-selection UI.
-Planned follow-up work includes user-imported levels, calibration, broader
-device-layout tuning, and production release configuration.
+Planned follow-up work includes user-imported levels, calibration UI, and
+broader device-layout tuning. See [the release checklist](docs/release_checklist.md)
+for the external credentials, licensed assets, and store metadata still needed.
+
+## Versioning
+
+Releases follow Semantic Versioning. The project remains in the `0.x` active
+development line until its level format and production behavior are stable.
+Each distributed mobile build also receives a monotonically increasing Flutter
+build number. See [the versioning policy](docs/versioning.md) and
+[the changelog](CHANGELOG.md).
 
 ## Asset notice
 

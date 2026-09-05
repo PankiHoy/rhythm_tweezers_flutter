@@ -1,8 +1,33 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rhythm_tweezers/src/data/riq/riq_chart_parser.dart';
-import 'package:rhythm_tweezers/src/domain/rhythm/rhythm_chart.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_level.dart';
+import 'package:rhythm_tweezers/src/infrastructure/levels/riq/bundled_rhythm_level_repository.dart';
+import 'package:rhythm_tweezers/src/infrastructure/levels/riq/riq_chart_parser.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'bundled repository keeps chart and song in one level package',
+    () async {
+      final level = await const BundledRhythmLevelRepository().load(
+        LevelId.bundledMvp,
+      );
+
+      expect(level.id, LevelId.bundledMvp);
+      expect(level.chart.noteCount, greaterThan(0));
+      expect(
+        level.audioSource,
+        isA<BundledLevelAudioSource>().having(
+          (source) => source.assetPath,
+          'assetPath',
+          'assets/audio/song.flac',
+        ),
+      );
+    },
+  );
+
   test('RIQ parser repeats short-hair patterns after the interval', () {
     const source = '''
     {
@@ -95,7 +120,7 @@ void main() {
       expect(chart.shortestTickDuration.inMicroseconds, 108696);
       expect(
         chart.sections.single.completionCueBeat,
-        chart.sections.single.endBeat - 0.7,
+        chart.sections.single.endBeat - 0.65,
       );
     },
   );
@@ -179,5 +204,16 @@ void main() {
     final chart = const RiqChartParser().parse(source);
 
     expect(chart.tickBeats, closeTo(1 / 3, 0.000001));
+  });
+
+  test('malformed and oversized RIQ input fails with FormatException', () {
+    const parser = RiqChartParser();
+
+    expect(() => parser.parse('[]'), throwsFormatException);
+    expect(() => parser.parse('{"patterns": [[[]]]}'), throwsFormatException);
+    expect(
+      () => parser.parse(List.filled(16 * 1024 * 1024 + 1, ' ').join()),
+      throwsFormatException,
+    );
   });
 }
