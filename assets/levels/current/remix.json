@@ -1,0 +1,3931 @@
+{
+  "version" : "v3.20.3",
+  "databaseVersion" : 122,
+  "playbackStart" : 0.0,
+  "musicStartSec" : -0.16190475,
+  "trackCount" : 7,
+  "isAutosave" : false,
+  "midiInstruments" : 0,
+  "musicData" : {
+    "present" : true,
+    "filename" : "Rhythm Tweezers 2 - Rhythm Heaven Megamix Music.mp3",
+    "extension" : "mp3"
+  },
+  "textures" : [ ],
+  "entities" : [ {
+    "type" : "model",
+    "beat" : 8.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 8.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 8.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 8.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 9.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 9.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 9.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 9.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 10.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 10.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 10.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 10.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 11.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 12.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 12.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 12.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 12.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 12.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 12.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 12.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 12.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 13.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 13.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 13.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 13.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 13.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 13.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 13.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 13.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 14.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 14.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 14.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 14.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 14.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 14.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 14.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 14.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 15.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 15.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 15.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 16.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 16.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 16.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 16.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 17.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 17.75,
+    "track" : 5,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 18.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 18.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 18.5,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 20.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 20.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 20.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 20.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 20.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 20.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 20.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 20.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 21.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 21.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 21.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 21.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 22.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 22.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 22.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 22.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 22.5,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 22.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 23.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 24.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 24.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 25.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 26.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 26.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 26.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 26.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 26.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 27.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 28.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 28.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 28.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 28.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 29.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 29.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 30.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 30.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 30.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 30.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 30.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 30.375,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 30.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 30.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 30.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 30.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 31.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 31.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 31.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 32.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 32.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 32.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 32.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 32.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 33.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 34.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 34.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 35.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 36.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 36.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 36.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 36.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 36.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 36.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 36.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 36.625,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 36.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 36.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 37.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 37.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 38.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 38.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 38.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 38.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 39.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 39.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 39.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 40.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 40.75,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 41.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 41.75,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 42.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 42.75,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 43.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 44.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 44.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 44.75,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 44.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 45.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 45.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 45.75,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 45.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 46.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 46.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 46.75,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 46.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 47.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 47.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 47.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 48.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 48.75,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 48.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 49.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 49.75,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 49.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 50.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 50.75,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 50.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 51.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 52.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 52.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 52.75,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 52.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 52.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 52.875,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 53.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 53.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 53.75,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 53.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 53.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 53.875,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 54.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 54.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 54.75,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 54.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 54.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 54.875,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 55.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 55.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 55.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 56.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 56.375,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 56.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 57.125,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 57.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 57.875,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 58.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 58.625,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 59.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 60.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 60.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 60.375,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 60.375,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 60.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 60.75,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 61.125,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 61.125,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 61.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 61.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 61.875,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 61.875,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 62.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 62.25,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 62.625,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 62.625,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 63.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 63.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 63.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 64.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 64.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 64.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 65.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 65.375,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 65.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 65.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 66.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 66.375,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 66.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 66.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 67.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 68.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 68.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 68.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 68.75,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 68.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 68.875,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 69.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 69.0,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 69.375,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 69.375,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 69.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 69.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 69.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 69.875,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 70.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 70.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 70.375,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 70.375,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 70.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 70.75,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 70.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 70.875,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 71.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 71.0,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 71.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 72.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 72.125,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 72.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 72.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 73.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 73.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 73.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 73.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 74.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 74.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 74.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 74.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 75.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 76.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 76.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 76.125,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 76.125,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 76.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 76.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 76.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 76.625,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 77.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 77.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 77.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 77.125,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 77.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 77.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 77.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 77.625,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 78.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 78.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 78.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 78.125,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 78.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 78.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 78.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 78.625,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 79.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 79.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 79.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 80.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 80.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 80.375,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 80.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 80.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 81.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 81.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 81.375,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 81.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 81.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 82.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 82.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 82.375,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 82.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 82.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 83.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 84.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 84.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 84.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 84.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 84.375,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 84.375,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 84.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 84.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 84.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 84.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 85.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 85.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 85.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 85.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 85.375,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 85.375,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 85.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 85.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 85.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 85.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 86.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 86.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 86.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 86.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 86.375,
+    "track" : 2,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 86.375,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 86.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 86.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 86.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 86.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 87.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 87.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 87.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 88.0,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 88.75,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 89.5,
+    "track" : 4,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 90.25,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/longAppear"
+  }, {
+    "type" : "model",
+    "beat" : 91.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 92.0,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 92.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 92.75,
+    "track" : 3,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 92.75,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 93.5,
+    "track" : 4,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 93.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 94.25,
+    "track" : 3,
+    "width" : 0.5,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/aaa"
+  }, {
+    "type" : "model",
+    "beat" : 94.25,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_longPress_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 95.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 95.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 95.5,
+    "track" : 3,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 96.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 96.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 96.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 96.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 97.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 97.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 97.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 97.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 97.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 98.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 98.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 98.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 98.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 99.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 100.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 100.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 100.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 100.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 100.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 100.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 100.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 100.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 101.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 101.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 101.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 101.125,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 101.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 101.25,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 101.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 101.375,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 101.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 101.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 102.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 102.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 102.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 102.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 102.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 102.75,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 102.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 102.875,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 103.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 103.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 103.5,
+    "track" : 0,
+    "width" : 1.0,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/cashier"
+  }, {
+    "type" : "model",
+    "beat" : 104.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 104.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 105.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 106.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 107.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers/appear"
+  }, {
+    "type" : "model",
+    "beat" : 108.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.125,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.25,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.375,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.625,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.75,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 108.875,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 108.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.125,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.25,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.375,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.625,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.75,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 109.875,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 109.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.125,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.125,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.25,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.25,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.375,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.375,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.5,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.5,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.625,
+    "track" : 0,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.625,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.75,
+    "track" : 5,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.75,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 110.875,
+    "track" : 6,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 110.875,
+    "track" : 3,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 111.0,
+    "track" : -1,
+    "width" : 0.5,
+    "height" : 1,
+    "datamodel" : "specialPlayalong_press_A_or_Dpad"
+  }, {
+    "type" : "model",
+    "beat" : 111.0,
+    "track" : 4,
+    "width" : 0.25,
+    "height" : 1,
+    "semitone" : 0,
+    "volume" : 100,
+    "datamodel" : "rhythmTweezers_randomPluck"
+  }, {
+    "type" : "model",
+    "beat" : 116.0,
+    "track" : 0,
+    "width" : 0.125,
+    "height" : 7,
+    "datamodel" : "special_endEntity"
+  } ],
+  "trackers" : {
+    "tempos" : {
+      "trackers" : [ {
+        "beat" : 0.0,
+        "seconds" : 0.0,
+        "bpm" : 95.0,
+        "width" : 0.0,
+        "swingRatio" : 50,
+        "swingDivision" : 1.0
+      } ]
+    },
+    "musicVolumes" : {
+      "trackers" : [ {
+        "beat" : 0.0,
+        "width" : 0.0,
+        "volume" : 150
+      } ]
+    }
+  },
+  "timeSignatures" : [ {
+    "beat" : 0.0,
+    "divisions" : 4,
+    "beatUnit" : 4,
+    "measure" : 1
+  } ]
+}

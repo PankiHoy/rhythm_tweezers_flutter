@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
@@ -22,11 +23,38 @@ void main() {
         isA<BundledLevelAudioSource>().having(
           (source) => source.assetPath,
           'assetPath',
-          'assets/audio/song.flac',
+          'assets/levels/current/music.mp3',
         ),
       );
+      expect(level.chart.sections, hasLength(13));
+      expect(level.chart.noteCount, 151);
+      expect(level.chart.timeline.points.single.bpm, 95);
+      expect(
+        level.chart.timeline.audioStartOffset,
+        const Duration(microseconds: 161905),
+      );
+      expect(level.chart.sections.first.startBeat, 8);
+      expect(level.chart.sections.first.completionCueBeat, 15.5);
+      expect(level.chart.sections[11].completionCueBeat, 103.5);
+      expect(level.chart.endBeat, 116);
+      expect(level.chart.tickBeats, 0.125);
     },
   );
+
+  test('previous composition uses the same Remix package contract', () async {
+    final source = await rootBundle.loadString(
+      'assets/levels/previous/remix.json',
+    );
+    final chart = const RiqChartParser().parse(source);
+
+    expect(chart.sections, hasLength(36));
+    expect(chart.noteCount, 243);
+    expect(chart.timeline.points.single.bpm, 138);
+    expect(chart.tickBeats, 0.25);
+    expect(chart.sections.first.completionCueBeat, 20.4375);
+    expect(chart.sections.last.completionCueBeat, 300.4375);
+    expect(chart.endBeat, 304.9375);
+  });
 
   test('RIQ parser repeats short-hair patterns after the interval', () {
     const source = '''

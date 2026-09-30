@@ -59,7 +59,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/audio/song.flac
     - assets/audio/hair_set.wav
     - assets/audio/long_hair_set.wav
     - assets/audio/long_pull.wav
@@ -74,7 +73,10 @@ flutter:
     - assets/audio/pluck_success_7.wav
     - assets/audio/pluck_success_8.wav
     - assets/audio/section_end.wav
-    - assets/riq/C00.bin
+    - assets/levels/current/music.mp3
+    - assets/levels/current/remix.json
+    - assets/levels/previous/music.flac
+    - assets/levels/previous/remix.json
     - assets/riq/Resources/Sprites/
 
   # To add assets to your application, add an assets section, like this:

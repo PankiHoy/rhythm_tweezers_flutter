@@ -55,8 +55,9 @@ input judgement then begin from the same zero-time anchor.
 
 - Tempo always comes from the loaded chart data; the engine has no fallback
   gameplay BPM.
-- Packed Megamix charts are read from `C00.bin`, including tempo records, music
-  start, section boundaries, hair events, and chart end.
+- Bundled Remix JSON charts are read from `remix.json`, including the tempo
+  tracker, section markers, hair events, explicit section sounds, and chart
+  end. Packed Megamix `C00.bin` parsing remains available for other levels.
 - Beat/time conversion uses precomputed tempo segments and binary search.
 - Automatic sound effects are scheduled ahead on the native mixer timeline.
 - Reactive sounds use preloaded voices and never perform file work on input.
@@ -106,6 +107,20 @@ The app is configured for landscape orientation.
 Open `ios/Runner.xcworkspace`, select the **Runner Release** scheme, and run it
 once to install an AOT release build. The installed app can then be opened from
 the iPhone home screen without an attached Flutter debugger.
+
+### Bundled level packages
+
+The two test compositions use the same pair-based package layout:
+
+```text
+assets/levels/<name>/music.<ext>
+assets/levels/<name>/remix.json
+```
+
+The current composition is active by default. To switch manually, change
+`_activePackage` in
+`lib/src/infrastructure/levels/riq/bundled_rhythm_level_repository.dart` to
+`_previousPackage`; no level-selection UI is included yet.
 
 ## Quality checks
 

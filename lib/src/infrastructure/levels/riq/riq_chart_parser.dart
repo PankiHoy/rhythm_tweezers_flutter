@@ -29,6 +29,9 @@ final class RiqChartParser {
       }
       return _parseCompact(root, patterns);
     }
+    if (root['trackers'] is Map<String, dynamic>) {
+      return _parseRemixExport(root);
+    }
     final rawEntities = root['entities'];
     if (rawEntities is! List<dynamic>) {
       throw const FormatException('The RIQ contains no entity list.');
@@ -143,6 +146,161 @@ final class RiqChartParser {
       endBeat: sections.last.endBeat + 4,
       tickBeats: tickBeats,
     );
+  }
+
+  RhythmChart _parseRemixExport(Map<String, dynamic> root) {
+    final rawEntities = root['entities'];
+    if (rawEntities is! List<dynamic>) {
+      throw const FormatException('The Remix export contains no entity list.');
+    }
+    if (rawEntities.length > 100000) {
+      throw const FormatException('The chart contains too many entities.');
+    }
+    final entities = rawEntities.cast<Map<String, dynamic>>().toList()
+      ..sort((a, b) => _number(a['beat']).compareTo(_number(b['beat'])));
+    final growthEvents = entities
+        .where(
+          (entry) =>
+              entry['datamodel'] == 'rhythmTweezers/appear' ||
+              entry['datamodel'] == 'rhythmTweezers/longAppear',
+        )
+        .toList();
+    if (growthEvents.isEmpty) {
+      throw const FormatException(
+        'The Remix export contains no Rhythm Tweezers hair events.',
+      );
+    }
+
+    final tempoPoints = _remixTempoPoints(root);
+    final markerBeats =
+        entities
+            .where((entry) => entry['datamodel'] == 'rhythmTweezers/cashier')
+            .map((entry) => _number(entry['beat']))
+            .toList()
+          ..sort();
+    if (markerBeats.length < 2) {
+      throw const FormatException(
+        'The Remix export contains too few section markers.',
+      );
+    }
+    final sectionStride = _median([
+      for (var index = 1; index < markerBeats.length; index++)
+        markerBeats[index] - markerBeats[index - 1],
+    ]);
+    if (!sectionStride.isFinite || sectionStride <= 0) {
+      throw const FormatException('Invalid section spacing in Remix export.');
+    }
+    final patternLength = sectionStride / 2;
+    final firstSectionBeat = _number(growthEvents.first['beat']);
+    final lastGrowthBeat = _number(growthEvents.last['beat']);
+    final sectionCount =
+        ((lastGrowthBeat - firstSectionBeat) / sectionStride).floor() + 1;
+    if (sectionCount <= 0 || sectionCount > 4096) {
+      throw const FormatException(
+        'The Remix export contains too many sections.',
+      );
+    }
+
+    final completionBeats = <int, double>{};
+    for (final markerBeat in markerBeats) {
+      final sectionIndex = ((markerBeat - firstSectionBeat) / sectionStride)
+          .floor();
+      if (sectionIndex >= 0 && sectionIndex < sectionCount) {
+        completionBeats[sectionIndex] = markerBeat;
+      }
+    }
+
+    var cueId = 0;
+    final sections = <RhythmSection>[];
+    for (var sectionIndex = 0; sectionIndex < sectionCount; sectionIndex++) {
+      final startBeat = firstSectionBeat + sectionIndex * sectionStride;
+      final matching = growthEvents.where((entry) {
+        final beat = _number(entry['beat']);
+        return beat >= startBeat && beat < startBeat + patternLength;
+      }).toList();
+      final hairs = <HairCue>[];
+      for (var localIndex = 0; localIndex < matching.length; localIndex++) {
+        final entry = matching[localIndex];
+        final growBeat = _number(entry['beat']);
+        final isLong = entry['datamodel'] == 'rhythmTweezers/longAppear';
+        hairs.add(
+          HairCue(
+            id: cueId++,
+            sectionIndex: sectionIndex,
+            localIndex: localIndex,
+            growBeat: growBeat,
+            targetBeat: growBeat + patternLength,
+            track: _number(entry['track'] ?? 1).round(),
+            kind: isLong ? HairKind.long : HairKind.short,
+            holdBeats: 0,
+          ),
+        );
+      }
+      sections.add(
+        RhythmSection(
+          index: sectionIndex,
+          startBeat: startBeat,
+          patternLength: patternLength,
+          hairs: List.unmodifiable(hairs),
+          completionCueBeat: completionBeats[sectionIndex],
+        ),
+      );
+    }
+
+    final endMarkers = entities
+        .where((entry) => entry['datamodel'] == 'special_endEntity')
+        .map((entry) => _number(entry['beat']))
+        .toList();
+    final endBeat = endMarkers.isEmpty
+        ? sections.last.endBeat + patternLength
+        : endMarkers.reduce((left, right) => left > right ? left : right);
+    if (endBeat < sections.last.endBeat) {
+      throw const FormatException(
+        'The Remix end marker precedes the final section.',
+      );
+    }
+    final tickBeats = _inferTickBeats(sections);
+    final musicStartSec = _number(root['musicStartSec'] ?? 0);
+    final audioStartOffset = Duration(
+      microseconds: (-musicStartSec * Duration.microsecondsPerSecond).round(),
+    );
+    return RhythmChart(
+      title: root['title'] as String? ?? 'Rhythm Tweezers',
+      timeline: BeatTimeline(tempoPoints, audioStartOffset: audioStartOffset),
+      sections: _withLongHoldBeats(sections, tickBeats * 2),
+      endBeat: endBeat,
+      tickBeats: tickBeats,
+    );
+  }
+
+  static List<TempoPoint> _remixTempoPoints(Map<String, dynamic> root) {
+    final trackers = root['trackers'] as Map<String, dynamic>?;
+    final tempos = trackers?['tempos'] as Map<String, dynamic>?;
+    final rawPoints = tempos?['trackers'] as List<dynamic>?;
+    if (rawPoints == null || rawPoints.isEmpty) {
+      throw const FormatException('The Remix export contains no tempo map.');
+    }
+    final points =
+        rawPoints
+            .cast<Map<String, dynamic>>()
+            .map(
+              (entry) => TempoPoint(
+                beat: _number(entry['beat']),
+                bpm: _positiveNumber(entry['bpm'], 'trackers.tempos.bpm'),
+              ),
+            )
+            .toList()
+          ..sort((left, right) => left.beat.compareTo(right.beat));
+    return List.unmodifiable(points);
+  }
+
+  static double _median(List<double> values) {
+    if (values.isEmpty) return double.nan;
+    final sorted = List<double>.from(values)..sort();
+    final middle = sorted.length ~/ 2;
+    return sorted.length.isOdd
+        ? sorted[middle]
+        : (sorted[middle - 1] + sorted[middle]) / 2;
   }
 
   RhythmChart _parseCompact(
@@ -260,6 +418,7 @@ final class RiqChartParser {
         startBeat: section.startBeat,
         patternLength: section.patternLength,
         vegetableType: section.vegetableType,
+        completionCueBeat: section.authoredCompletionCueBeat,
         hairs: List.unmodifiable(
           section.hairs.map(
             (cue) => HairCue(

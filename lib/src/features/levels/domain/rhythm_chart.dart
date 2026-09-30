@@ -9,10 +9,12 @@ enum HairKind { short, long }
 
 /// Converts between beat-space and wall-clock time without frame accumulation.
 final class BeatTimeline {
-  BeatTimeline(Iterable<TempoPoint> points)
-    : points = List.unmodifiable(
-        (points.toList()..sort((a, b) => a.beat.compareTo(b.beat))),
-      ) {
+  BeatTimeline(
+    Iterable<TempoPoint> points, {
+    this.audioStartOffset = Duration.zero,
+  }) : points = List.unmodifiable(
+         (points.toList()..sort((a, b) => a.beat.compareTo(b.beat))),
+       ) {
     if (this.points.isEmpty || this.points.any((point) => point.bpm <= 0)) {
       throw ArgumentError('At least one positive tempo point is required.');
     }
@@ -42,6 +44,9 @@ final class BeatTimeline {
   }
 
   final List<TempoPoint> points;
+
+  /// Wall-clock time from the beginning of the audio file to chart beat zero.
+  final Duration audioStartOffset;
   late final List<double> _secondsAtPoints;
 
   double bpmAtBeat(double beat) => points[_pointIndexAtBeat(beat)].bpm;
@@ -70,11 +75,15 @@ final class BeatTimeline {
   double secondsAtBeat(double beat) {
     final index = _pointIndexAtBeat(beat);
     final point = points[index];
-    return _secondsAtPoints[index] + (beat - point.beat) * 60 / point.bpm;
+    return audioStartOffset.inMicroseconds / Duration.microsecondsPerSecond +
+        _secondsAtPoints[index] +
+        (beat - point.beat) * 60 / point.bpm;
   }
 
   double beatAt(Duration duration) {
-    final seconds = duration.inMicroseconds / Duration.microsecondsPerSecond;
+    final seconds =
+        duration.inMicroseconds / Duration.microsecondsPerSecond -
+        audioStartOffset.inMicroseconds / Duration.microsecondsPerSecond;
     var low = 0;
     var high = _secondsAtPoints.length - 1;
     while (low < high) {
@@ -139,7 +148,9 @@ final class RhythmSection {
     required this.patternLength,
     required Iterable<HairCue> hairs,
     this.vegetableType = 0,
-  }) : hairs = List.unmodifiable(hairs) {
+    double? completionCueBeat,
+  }) : hairs = List.unmodifiable(hairs),
+       _completionCueBeat = completionCueBeat {
     if (index < 0 ||
         !startBeat.isFinite ||
         !patternLength.isFinite ||
@@ -157,6 +168,15 @@ final class RhythmSection {
         throw ArgumentError('Hair cues must belong to their section pattern.');
       }
     }
+    final authoredCue = completionCueBeat;
+    if (authoredCue != null &&
+        (!authoredCue.isFinite ||
+            authoredCue < startBeat ||
+            authoredCue >= endBeat)) {
+      throw ArgumentError(
+        'The section completion cue must be inside its section.',
+      );
+    }
   }
 
   final int index;
@@ -164,12 +184,18 @@ final class RhythmSection {
   final double patternLength;
   final List<HairCue> hairs;
   final int vegetableType;
+  final double? _completionCueBeat;
 
   double get responseStartBeat => startBeat + patternLength;
   double get endBeat => startBeat + patternLength * 2;
 
-  /// Authored section-end audio cue.
-  double get completionCueBeat => endBeat - 0.65;
+  /// Authored section-end audio cue, when supplied by the chart.
+  ///
+  /// Older chart formats do not carry this event, so they retain the
+  /// historical visual fallback near the end of the response window.
+  double get completionCueBeat => _completionCueBeat ?? endBeat - 0.65;
+
+  double? get authoredCompletionCueBeat => _completionCueBeat;
 
   double get visualTravelBeats => patternLength > 1 ? patternLength - 1 : 1;
 

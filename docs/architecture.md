@@ -33,6 +33,10 @@ chart, and audio source. Bundled assets and future sandboxed local files use the
 same port, so music cannot accidentally remain hardcoded while only the chart is
 swapped.
 
+The bundled fixtures follow a pair-based layout under `assets/levels/`: each
+composition owns one `remix.json` and one music file. The repository keeps one
+manual active-package constant until level selection is introduced.
+
 ## State and listener ownership
 
 `GameplayViewModel` deliberately does not extend `ChangeNotifier`. It exposes
@@ -85,12 +89,14 @@ renderer performs a single map lookup and no hair counting while playing.
 
 ## Chart ownership and validation
 
-The archive owns tempo, section boundaries, cue timing, hold duration, and end
-position. `BeatTimeline` supports tempo changes inside sections. Packed C00
-charts are rebased against their actual music-play command, not a hardcoded
-offset. JSON RIQ input is bounded and validated before conversion; malformed or
-oversized input becomes a typed level-load failure instead of partially starting
-a session.
+The archive owns tempo, section boundaries, cue timing, hold duration, section
+completion-sound beats, and end position. `BeatTimeline` supports tempo changes
+inside sections. Packed C00 charts are rebased against their actual music-play
+command, not a hardcoded offset. JSON RIQ input is bounded and validated before
+conversion; the Remix export variant reads `trackers.tempos`, `musicStartSec`,
+hair growth events, `cashier` completion markers, and `special_endEntity`.
+Malformed or oversized input becomes a typed level-load failure instead of
+partially starting a session.
 
 `RhythmChart`, `RhythmSection`, and their collections are immutable snapshots.
 The same snapshot feeds scheduling, judgement, and rendering, preventing one
