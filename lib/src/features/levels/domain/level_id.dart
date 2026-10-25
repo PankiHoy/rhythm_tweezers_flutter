@@ -9,8 +9,6 @@ final class LevelId {
     return LevelId._(value);
   }
 
-  static const bundledMvp = LevelId._('bundled:mvp');
-
   final String value;
 
   @override

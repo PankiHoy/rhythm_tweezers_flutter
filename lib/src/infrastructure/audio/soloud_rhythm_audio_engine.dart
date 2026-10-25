@@ -3,40 +3,59 @@ import 'dart:async';
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 
+import '../../core/skin/game_skin.dart';
 import '../../features/gameplay/application/ports/rhythm_audio_engine.dart';
+import '../../features/gameplay/domain/count_in_plan.dart';
 import '../../features/levels/domain/rhythm_chart.dart';
 import '../../features/levels/domain/rhythm_level.dart';
 import 'pluck_tone_voice.dart';
 import 'rhythm_audio_clock.dart';
 import 'rhythm_audio_schedule.dart';
+import 'soloud_gameplay_sounds.dart';
+import 'soloud_mixer_host.dart';
 
 /// One native mixer and one native clock for music and every sound effect.
 ///
 /// Automatic sounds are submitted ahead of time with absolute engine times.
 /// Flutter frames only render the game and never decide when those sounds fire.
 final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
+  SoLoudRhythmAudioEngine(this._host, this._kit)
+    : assert(_kit.perfectPlucks.isNotEmpty);
+
   static const _maximumPreScheduledEvents = 900;
   static const _minimumScheduleLead = Duration(milliseconds: 120);
   static const _scheduleHorizon = Duration(seconds: 8);
   static const _scheduleRefresh = Duration(seconds: 2);
 
-  final SoLoud _mixer = SoLoud.instance;
+  /// Voices kept free for input sounds on top of the scheduled ones.
+  static const _reactiveVoiceHeadroom = 32;
+  static const _cheerDelay = Duration(milliseconds: 180);
+
+  // Mix levels relative to the song at 1.0.
+  static const _songVolume = 1.0;
+  static const _hairSetVolume = 1.8;
+  static const _longHairSetVolume = 2.0;
+  static const _sectionEndVolume = 3.6;
+  static const _longPullVolume = 2.6;
+  static const _longReleaseVolume = 1.4;
+  static const _perfectPluckVolume = 1.0;
+  static const _nearPluckVolume = 2.0;
+  static const _countInVolume = 1.1;
+  static const _fanfareVolume = 1.2;
+  static const _cheerVolume = 0.9;
+
+  final SoLoudMixerHost _host;
+  final SoundKit _kit;
   final StreamController<RhythmPlaybackState> _processing =
       StreamController.broadcast();
   final StreamController<void> _interruptions = StreamController.broadcast();
   final List<StreamSubscription<Object?>> _subscriptions = [];
   final Set<SoundHandle> _automaticHandles = {};
 
-  late final RhythmChart _chart;
-  late final RhythmAudioSchedule _schedule;
-  late final AudioSource _song;
-  late final AudioSource _hairSet;
-  late final AudioSource _longHairSet;
-  late final AudioSource _longPull;
-  late final AudioSource _longRelease;
-  late final AudioSource _sectionEnd;
-  late final List<AudioSource> _perfectPlucks;
-  late final AudioSource _nearPluck;
+  // Reassigned when a failed prepare is retried.
+  late RhythmChart _chart;
+  late RhythmAudioSchedule _schedule;
+  SoLoudGameplaySounds? _loadedSounds;
 
   SoundHandle? _songHandle;
   SoundHandle? _longPullHandle;
@@ -52,6 +71,12 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
   int _runGeneration = 0;
   bool _prepared = false;
   bool _disposed = false;
+
+  SoLoud get _mixer => _host.mixer;
+
+  /// Valid between a completed [prepare] and [dispose]. Input sounds check
+  /// [_loadedSounds] themselves, because a late tap may outlive the level.
+  SoLoudGameplaySounds get _sounds => _loadedSounds!;
 
   @override
   Duration get position {
@@ -77,19 +102,8 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
     _oneShotDuration = chart.shortestTickDuration;
 
     try {
+      await _host.ensureInitialized();
       final session = await AudioSession.instance;
-      await session.configure(
-        const AudioSessionConfiguration(
-          avAudioSessionCategory: AVAudioSessionCategory.soloAmbient,
-          avAudioSessionMode: AVAudioSessionMode.defaultMode,
-          androidAudioAttributes: AndroidAudioAttributes(
-            contentType: AndroidAudioContentType.music,
-            usage: AndroidAudioUsage.game,
-          ),
-          androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
-          androidWillPauseWhenDucked: true,
-        ),
-      );
       _subscriptions
         ..add(
           session.interruptionEventStream
@@ -102,47 +116,16 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
           ),
         );
 
-      await _mixer.init(
-        sampleRate: 48000,
-        bufferSize: 256,
-        channels: Channels.stereo,
-        lowLatency: true,
-      );
-      final requiredVoices = _schedule.events.length + 32;
+      final requiredVoices = _schedule.events.length + _reactiveVoiceHeadroom;
       _mixer.setMaxActiveVoiceCount(requiredVoices.clamp(64, 1023));
 
-      final song = switch (level.audioSource) {
-        BundledLevelAudioSource(:final assetPath) => _mixer.loadAsset(
-          assetPath,
-          mode: LoadMode.disk,
-        ),
-        LocalLevelAudioSource(:final filePath) => _mixer.loadFile(
-          filePath,
-          mode: LoadMode.disk,
-        ),
-      };
-      final sources = await Future.wait([
-        song,
-        _mixer.loadAsset('assets/audio/hair_set.wav'),
-        _mixer.loadAsset('assets/audio/long_hair_set.wav'),
-        _mixer.loadAsset('assets/audio/long_pull.wav'),
-        _mixer.loadAsset('assets/audio/long_release.wav'),
-        _mixer.loadAsset('assets/audio/section_end.wav'),
-        for (var index = 1; index <= 8; index++)
-          _mixer.loadAsset('assets/audio/pluck_success_$index.wav'),
-        _mixer.loadAsset('assets/audio/pluck_near.wav'),
-      ]);
-      _song = sources[0];
-      _hairSet = sources[1];
-      _longHairSet = sources[2];
-      _longPull = sources[3];
-      _longRelease = sources[4];
-      _sectionEnd = sources[5];
-      _perfectPlucks = List.unmodifiable(sources.sublist(6, 14));
-      _nearPluck = sources[14];
-
+      final sounds = _loadedSounds = await SoLoudGameplaySounds.load(
+        _mixer,
+        _kit,
+        level.audioSource,
+      );
       _subscriptions.add(
-        _song.soundEvents.listen((event) {
+        sounds.song.soundEvents.listen((event) {
           if (event.event != SoundEventType.handleIsNoMoreValid ||
               event.handle != _songHandle) {
             return;
@@ -152,7 +135,7 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
           _processing.add(RhythmPlaybackState.completed);
         }),
       );
-      for (final source in sources.skip(1)) {
+      for (final source in sounds.effects) {
         _subscriptions.add(
           source.soundEvents.listen((event) {
             if (event.event == SoundEventType.handleIsNoMoreValid) {
@@ -167,14 +150,16 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
         await subscription.cancel();
       }
       _subscriptions.clear();
-      if (_mixer.isInitialized) await _mixer.deinitAsync();
+      await _disposeSources();
       rethrow;
     }
   }
 
   @override
-  Future<void> startSong({Duration lead = Duration.zero}) =>
-      _restartAt(Duration.zero, lead: lead);
+  Future<void> startSong({
+    Duration lead = Duration.zero,
+    CountInPlan? countIn,
+  }) => _restartAt(Duration.zero, lead: lead, countIn: countIn);
 
   @override
   Future<void> pauseSong() async {
@@ -185,8 +170,10 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
   }
 
   @override
-  Future<void> resumeSong({Duration lead = Duration.zero}) =>
-      _restartAt(_pausedPosition, lead: lead);
+  Future<void> resumeSong({
+    Duration lead = Duration.zero,
+    CountInPlan? countIn,
+  }) => _restartAt(_pausedPosition, lead: lead, countIn: countIn);
 
   @override
   Future<void> stopSong() async {
@@ -197,6 +184,7 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
   Future<void> _restartAt(
     Duration fromPosition, {
     required Duration lead,
+    CountInPlan? countIn,
   }) async {
     if (!_prepared || _disposed) return;
     final generation = ++_runGeneration;
@@ -212,14 +200,15 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
     );
 
     final handle = _mixer.playScheduled(
-      _song,
+      _sounds.song,
       _clockAnchor.engineTime,
-      volume: 1,
+      volume: _songVolume,
     );
     _mixer.seek(handle, fromPosition);
     _songHandle = handle;
+    if (countIn != null) _scheduleCountIn(countIn);
 
-    _scheduleCursor = _firstEventAfter(fromPosition);
+    _scheduleCursor = _schedule.firstIndexAfter(fromPosition);
     if (_schedule.events.length <= _maximumPreScheduledEvents) {
       _fillSchedule(through: _chart.duration);
     } else {
@@ -242,38 +231,26 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
     while (_scheduleCursor < _schedule.events.length) {
       final event = _schedule.events[_scheduleCursor];
       if (event.position > through) break;
-      final source = switch (event.type) {
-        RhythmAudioEventType.hairSet => _hairSet,
-        RhythmAudioEventType.longHairSet => _longHairSet,
-        RhythmAudioEventType.sectionEnd => _sectionEnd,
+      final (source, volume) = switch (event.type) {
+        RhythmAudioEventType.hairSet => (_sounds.hairSet, _hairSetVolume),
+        RhythmAudioEventType.longHairSet => (
+          _sounds.longHairSet,
+          _longHairSetVolume,
+        ),
+        RhythmAudioEventType.sectionEnd => (
+          _sounds.sectionEnd,
+          _sectionEndVolume,
+        ),
       };
       final handle = _mixer.playScheduled(
         source,
         _engineTimeForSongPosition(event.position),
         duration: event.duration,
-        volume: switch (event.type) {
-          RhythmAudioEventType.hairSet => 1.8,
-          RhythmAudioEventType.longHairSet => 2.0,
-          RhythmAudioEventType.sectionEnd => 3.6,
-        },
+        volume: volume,
       );
       _automaticHandles.add(handle);
       _scheduleCursor++;
     }
-  }
-
-  int _firstEventAfter(Duration position) {
-    var low = 0;
-    var high = _schedule.events.length;
-    while (low < high) {
-      final middle = low + ((high - low) >> 1);
-      if (_schedule.events[middle].position <= position) {
-        low = middle + 1;
-      } else {
-        high = middle;
-      }
-    }
-    return low;
   }
 
   Duration _engineTimeForSongPosition(Duration songPosition) =>
@@ -281,16 +258,22 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
 
   @override
   void startLongPull({required Duration releasePosition}) {
+    final sounds = _loadedSounds;
+    if (sounds == null) return;
     stopLongPull();
-    final pull = _mixer.play(_longPull, volume: 2.6, looping: true);
+    final pull = _mixer.play(
+      sounds.longPull,
+      volume: _longPullVolume,
+      looping: true,
+    );
     final releaseAt = _engineTimeForSongPosition(releasePosition);
     _mixer.stopScheduled(pull, releaseAt);
     _longPullHandle = pull;
     final release = _mixer.playScheduled(
-      _longRelease,
+      sounds.longRelease,
       releaseAt,
       duration: _tickDurationAt(releasePosition),
-      volume: 1.4,
+      volume: _longReleaseVolume,
     );
     _longReleaseHandle = release;
     _automaticHandles
@@ -316,16 +299,47 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
 
   @override
   void playPerfectPluck({required int toneIndex}) {
-    final voice = pluckToneVoiceFor(
-      toneIndex,
-      sampleCount: _perfectPlucks.length,
-    );
-    final source = _perfectPlucks[voice.sampleIndex];
-    _playReactive(source, volume: 1);
+    final plucks = _loadedSounds?.perfectPlucks;
+    if (plucks == null) return;
+    final voice = pluckToneVoiceFor(toneIndex, sampleCount: plucks.length);
+    _playReactive(plucks[voice.sampleIndex], volume: _perfectPluckVolume);
   }
 
   @override
-  void playNearPluck() => _playReactive(_nearPluck, volume: 2.0);
+  void playNearPluck() {
+    final sounds = _loadedSounds;
+    if (sounds == null) return;
+    _playReactive(sounds.nearPluck, volume: _nearPluckVolume);
+  }
+
+  /// READY and GO sit on the song's beat grid, relative to the start anchor.
+  /// They join the automatic handles, so a pause mid-count-in cancels them.
+  void _scheduleCountIn(CountInPlan plan) {
+    final start = _clockAnchor.engineTime;
+    final now = _mixer.getEngineTime();
+    for (final (source, before) in [
+      (_sounds.countInReady, plan.readyBeforeStart),
+      (_sounds.countInGo, plan.goBeforeStart),
+    ]) {
+      final at = start - before;
+      if (at < now) continue;
+      _automaticHandles.add(
+        _mixer.playScheduled(source, at, volume: _countInVolume),
+      );
+    }
+  }
+
+  @override
+  void playClearCelebration() {
+    if (!_prepared || _disposed) return;
+    _mixer
+      ..play(_sounds.clearedFanfare, volume: _fanfareVolume)
+      ..playScheduled(
+        _sounds.cheer,
+        _mixer.getEngineTime() + _cheerDelay,
+        volume: _cheerVolume,
+      );
+  }
 
   void _playReactive(AudioSource source, {required double volume}) {
     final handle = _mixer.play(source, volume: volume);
@@ -362,6 +376,13 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
     }
     await _processing.close();
     await _interruptions.close();
-    if (_mixer.isInitialized) await _mixer.deinitAsync();
+    await _disposeSources();
+  }
+
+  /// Frees only this level's sources; the shared mixer stays up for menus.
+  Future<void> _disposeSources() async {
+    final sounds = _loadedSounds;
+    _loadedSounds = null;
+    await sounds?.dispose(_mixer);
   }
 }

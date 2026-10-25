@@ -1,5 +1,5 @@
 name: rhythm_tweezers
-description: "A precise, single-level Rhythm Tweezers recreation."
+description: "A precise, level-based Rhythm Tweezers recreation."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 0.1.0+3
+version: 0.2.0+4
 
 environment:
   sdk: ^3.13.2
@@ -73,11 +73,20 @@ flutter:
     - assets/audio/pluck_success_7.wav
     - assets/audio/pluck_success_8.wav
     - assets/audio/section_end.wav
-    - assets/levels/current/music.mp3
-    - assets/levels/current/remix.json
-    - assets/levels/previous/music.flac
-    - assets/levels/previous/remix.json
+    - assets/levels/catalog.json
+    - assets/levels/classic/music.flac
+    - assets/levels/classic/remix.json
+    - assets/levels/groove/music.mp3
+    - assets/levels/groove/remix.json
     - assets/riq/Resources/Sprites/
+    - assets/sfx/ui/
+    - assets/sfx/gameplay/
+    - assets/sfx/music/
+
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import '../../levels/domain/rhythm_chart.dart';
 
 enum TimingGrade { perfect, near, miss }
@@ -76,7 +74,6 @@ abstract interface class GameSessionView {
   int get nearCount;
   int get missCount;
   int get strayTaps;
-  double get score;
 }
 
 final class GameSession implements GameSessionView {
@@ -254,11 +251,4 @@ final class GameSession implements GameSessionView {
   @override
   int get missCount =>
       _cues.values.where((cue) => cue.grade == TimingGrade.miss).length;
-
-  @override
-  double get score {
-    if (_cues.isEmpty) return 0;
-    final points = perfectCount * 2 + nearCount;
-    return math.max(0, math.min(1, points / (_cues.length * 2)));
-  }
 }

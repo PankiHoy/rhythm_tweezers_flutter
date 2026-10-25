@@ -242,6 +242,16 @@ final class RhythmChart {
   ]);
 
   List<HairCue> get hairs => _hairs;
+
+  /// Beat after which nothing is left to play: the last vegetable has left
+  /// and every curly hair has been released. Musical outro may follow it.
+  late final double performanceEndBeat =
+      [
+            if (sections.isNotEmpty) sections.last.endBeat,
+            for (final cue in hairs) cue.releaseBeat,
+          ]
+          .fold(0.0, (latest, beat) => beat > latest ? beat : latest)
+          .clamp(0.0, endBeat);
   int get noteCount => hairs.length;
   Duration get duration => timeline.durationAtBeat(endBeat);
   Duration get shortestTickDuration =>

@@ -13,14 +13,13 @@
 
 ## About
 
-Rhythm Tweezers is a focused, single-level rhythm-game prototype for iOS and
-Android. It reads the tempo, section layout, music start, hair events, and chart
+Rhythm Tweezers is a small level-based rhythm game for iOS and Android. It reads the tempo, section layout, music start, hair events, and chart
 ending from bundled Rhythm Heaven chart data instead of relying on hardcoded
 song timing.
 
-The MVP starts directly in the game, keeps audio and judgement on one timeline,
-and reproduces the core short-hair, curly-hair, section reaction, and memory
-cover mechanics.
+The app opens on a splash screen, then a main menu and a level-selection screen.
+Gameplay keeps audio and judgement on one timeline and reproduces the core
+short-hair, curly-hair, section reaction, and memory cover mechanics.
 
 ## MVP features
 
@@ -36,6 +35,25 @@ cover mechanics.
 - Optional full or partial Remember covers for memory sections.
 - Pause/resume handling with a READY/GO count-in after interruptions.
 - Landscape-only, full-screen gameplay for iOS and Android.
+- Splash screen with a minimum display time; a title-card main menu (sky,
+  garden bed of the skin's vegetables hopping to the beat); and a game-select
+  style level screen (striped backdrop, ribbon header, illustrated sticker
+  tiles with a best-rank stamp, mystery silhouettes for locked levels).
+- Two bundled levels; Level 2 unlocks after a Perfect on Level 1.
+- In-game HUD in the reference style: a vegetable counter in the bottom-left
+  corner showing how many vegetables are left, including the current one.
+- Judge-style results: a name tag, up to three remarks revealed in turn, and a
+  Try Again / OK / Superb / Perfect stamp. Best results persist per level.
+- A "Cleared!" celebration right after the last vegetable, over the musical
+  outro (burst, cheering vegetables, confetti, fanfare and cheer). The results
+  follow once the song ends, never later than the chart end, with a white
+  flash.
+- Pause menu with Resume, Try again, and Levels.
+- Menu music, menu sounds, READY/GO voice cues locked to the song's beat grid
+  (scheduled on the native audio clock, also after a pause), and result
+  jingles. Gameplay taps never play UI sounds.
+- Iris-wipe transition into and out of a level, with a random shape
+  (circle, star, heart, onion).
 
 ## Controls and timing
 
@@ -48,6 +66,11 @@ game completes the pull automatically at its authored release beat.
 | Near | up to ±135 ms | half remains and only the detached half falls |
 | Miss | outside the near window | the hair remains; nothing falls |
 
+The score runs from 0 to 100: a perfect pluck is worth two points, a near
+pluck one, and a miss none. The score is rounded down, so only an all-perfect
+run reaches 100. Below 60 is Try Again, 60–79 is OK, 80 and above is Superb.
+A Perfect means every hair was plucked in the perfect window.
+
 READY and GO run while playback is stopped. Music, chart time, rendering, and
 input judgement then begin from the same zero-time anchor.
 
@@ -57,7 +80,7 @@ input judgement then begin from the same zero-time anchor.
   gameplay BPM.
 - Bundled Remix JSON charts are read from `remix.json`, including the tempo
   tracker, section markers, hair events, explicit section sounds, and chart
-  end. Packed Megamix `C00.bin` parsing remains available for other levels.
+  end.
 - Beat/time conversion uses precomputed tempo segments and binary search.
 - Automatic sound effects are scheduled ahead on the native mixer timeline.
 - Reactive sounds use preloaded voices and never perform file work on input.
@@ -74,12 +97,20 @@ More detail is available in [the architecture notes](docs/architecture.md).
 lib/src/
 ├── app/             # Material app and route table
 ├── bootstrap/       # Composition root and production dependency wiring
-├── core/            # Cross-feature diagnostics contracts
+├── core/
+│   ├── branding/    # Product name, judge copy, rank labels
+│   ├── diagnostics/ # Logging contract
+│   ├── skin/        # Swappable sprite and sound asset manifest
+│   └── ui/          # Theme tokens, typography, shared widgets
 ├── features/
-│   ├── gameplay/    # Application, domain, and presentation layers
-│   ├── levels/      # Level/chart/audio package and repository port
-│   └── settings/    # Persisted gameplay calibration
-└── infrastructure/  # SoLoud, RIQ, logging, and preferences adapters
+│   ├── gameplay/     # Session, scoring, HUD, results
+│   ├── level_select/ # Level cards and lock state
+│   ├── levels/       # Catalog, unlock rules, level packages
+│   ├── menu/         # Main menu
+│   ├── progress/     # Best results and persistence port
+│   ├── settings/     # Persisted gameplay calibration
+│   └── startup/      # Splash and warm-up
+└── infrastructure/   # SoLoud, bundled levels, skins, preferences adapters
 ```
 
 Concrete adapters are bound only in the composition root. The gameplay view
@@ -110,17 +141,65 @@ the iPhone home screen without an attached Flutter debugger.
 
 ### Bundled level packages
 
-The two test compositions use the same pair-based package layout:
+Each level is a folder with one chart and one music file, listed in
+`assets/levels/catalog.json`:
 
 ```text
-assets/levels/<name>/music.<ext>
-assets/levels/<name>/remix.json
+assets/levels/catalog.json
+assets/levels/classic/{music.flac, remix.json}   # slot 4
+assets/levels/groove/{music.mp3,  remix.json}    # slot 5
 ```
 
-The current composition is active by default. To switch manually, change
-`_activePackage` in
-`lib/src/infrastructure/levels/riq/bundled_rhythm_level_repository.dart` to
-`_previousPackage`; no level-selection UI is included yet.
+The manifest sets the order (the level number is the position), optional
+titles, and unlock rules (`"unlock": {"perfect": "<level id>"}`). An entry
+with `"comingSoon": true` reserves a slot shown as a silhouette.
+
+To import a community level (an RHRE3 `.rhre3`, a Heaven Studio `.riq`, a
+`.zip`, or a folder with a chart and its music):
+
+```sh
+python3 tool/levels/import_level.py path/to/level.riq --slot 2
+```
+
+The importer finds the chart and audio (format detected by content),
+validates the chart with the game's own parser
+(`dart run tool/levels/validate_chart.dart`), copies both into
+`assets/levels/<name>/`, fills the given catalog slot (or appends), and adds
+the files to `pubspec.yaml`. Leading silence in the music is trimmed on a
+whole sample and the chart's `musicStartSec` is shifted by the same amount,
+so a level starts playing at once and every cue keeps its music time. To add a bundled level, add a folder,
+an entry in the manifest, and its files to `pubspec.yaml`.
+
+### Replacing branding and assets
+
+The name, logo lines, judge name, remarks, and rank labels are in
+`lib/src/core/branding/default_brand.dart`. Gameplay sprites and sounds are
+listed in a `GameSkin` (`lib/src/infrastructure/skins/placeholder_skin.dart`).
+Both are picked in `lib/src/bootstrap/app_composition.dart`, so moving to
+original assets or a new name means adding a new brand or skin and changing
+one binding there. Menu and HUD art (the onion mascot, backdrop, and buttons)
+is drawn in code with the bundled Fredoka font (SIL OFL) and does not use
+third-party sprites.
+
+Sound sources are listed in [assets/sfx/CREDITS.md](assets/sfx/CREDITS.md).
+Every sound is named in the skin (`SoundKit` and `UiSoundKit`). To replace
+sounds, put files named after their role (`tap`, `back`, `denied`, `confirm`,
+`level_start`, `resume`, `exit_to_levels`, `result_line`, `rank_try_again`, `rank_ok`, `rank_superb`,
+`rank_perfect`, `ready`, `go`, `cleared_fanfare`, `cheer`, `menu_music`; any
+format ffmpeg reads) in one folder and run:
+
+```sh
+tool/sfx/import_sounds.sh path/to/folder
+```
+
+The app icon combines the brand mascot with the skin's background, curly-hair,
+and tweezers sprites. To regenerate it for iOS and
+Android (including the Android adaptive icon):
+
+```sh
+flutter test tool/app_icon/render_app_icon_test.dart
+python3 tool/app_icon/export_app_icons.py
+```
 
 ## Quality checks
 
@@ -129,15 +208,17 @@ flutter analyze
 flutter test
 ```
 
-The test suite covers chart parsing, variable-tempo conversion, timing windows,
-hold behaviour, audio scheduling, tone sequencing, lifecycle handling, and
-sprite-stage rendering.
+The test suite covers chart parsing, the level catalog, variable-tempo
+conversion, timing windows, hold behaviour, scoring and judge remarks, progress
+persistence and unlocks, audio scheduling, tone sequencing, lifecycle handling,
+HUD update frequency, sprite-stage rendering, and the splash, level-select,
+results, and locked-route flows.
 
 ## Current scope
 
-This repository is an MVP with one bundled level and no level-selection UI.
-Planned follow-up work includes user-imported levels, calibration UI, and
-broader device-layout tuning. See [the release checklist](docs/release_checklist.md)
+Two bundled levels are playable through the menu. The next items are pause
+Restart/Exit, Normal/Hard modes, user-imported levels, and onboarding; see
+[the roadmap](docs/roadmap.md). See [the release checklist](docs/release_checklist.md)
 for the external credentials, licensed assets, and store metadata still needed.
 
 ## Versioning

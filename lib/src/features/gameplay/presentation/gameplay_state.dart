@@ -1,9 +1,22 @@
 import 'package:flutter/foundation.dart';
 
-import '../../levels/domain/rhythm_chart.dart';
 import '../application/gameplay_failure.dart';
 
-enum GameplayPhase { loading, reveal, ready, playing, paused, results, error }
+enum GameplayPhase {
+  loading,
+  reveal,
+  ready,
+  playing,
+  paused,
+
+  /// Short celebration between the last vegetable and the results.
+  cleared,
+  results,
+  error,
+}
+
+/// Word of the count-in currently on screen; copy comes from the brand.
+enum CountInCue { ready, go }
 
 @immutable
 final class GameplayUiState {
@@ -15,7 +28,7 @@ final class GameplayUiState {
       failure = null;
 
   final GameplayPhase phase;
-  final String? countIn;
+  final CountInCue? countIn;
   final GameplayFailure? failure;
 
   @override
@@ -29,17 +42,23 @@ final class GameplayUiState {
   int get hashCode => Object.hash(phase, countIn, failure);
 }
 
+/// Low-frequency HUD data. It changes once per vegetable, never per frame.
 @immutable
-final class PluckEffectEvent {
-  const PluckEffectEvent({
-    required this.serial,
-    required this.cue,
-    required this.jawBeat,
-    required this.pullProgress,
-  });
+final class GameplayHudState {
+  const GameplayHudState({required this.remaining, required this.total});
 
-  final int serial;
-  final HairCue cue;
-  final double jawBeat;
-  final double pullProgress;
+  static const empty = GameplayHudState(remaining: 0, total: 0);
+
+  /// Vegetables left including the one on stage, as in the reference game.
+  final int remaining;
+  final int total;
+
+  @override
+  bool operator ==(Object other) =>
+      other is GameplayHudState &&
+      other.remaining == remaining &&
+      other.total == total;
+
+  @override
+  int get hashCode => Object.hash(remaining, total);
 }

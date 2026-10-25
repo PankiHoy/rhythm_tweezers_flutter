@@ -1,0 +1,21 @@
+{
+  "format": "rhythm-tweezers-catalog-v1",
+  "levels": [
+    { "id": "bundled:slot-1", "comingSoon": true },
+    { "id": "bundled:slot-2", "comingSoon": true },
+    { "id": "bundled:slot-3", "comingSoon": true },
+    {
+      "id": "bundled:classic",
+      "package": "assets/levels/classic",
+      "chart": "remix.json",
+      "music": "music.flac"
+    },
+    {
+      "id": "bundled:groove",
+      "package": "assets/levels/groove",
+      "chart": "remix.json",
+      "music": "music.mp3",
+      "unlock": { "perfect": "bundled:classic" }
+    }
+  ]
+}

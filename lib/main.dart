@@ -32,7 +32,18 @@ Future<void> main() async {
     return true;
   };
   final appRouter = AppRouter(
+    startup: composition.startup,
+    createLevelSelectViewModel: composition.createLevelSelectViewModel,
     createGameplayViewModel: composition.createGameplayViewModel,
+    stageSprites: composition.skin.stage,
+    isLevelPlayable: composition.isLevelPlayable,
   );
-  runApp(RhythmTweezersApp(router: appRouter.router));
+  runApp(
+    RhythmTweezersApp(
+      router: appRouter.router,
+      brand: composition.brand,
+      uiAudio: composition.uiAudio,
+      stageArt: composition.stageArt,
+    ),
+  );
 }

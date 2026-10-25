@@ -53,7 +53,24 @@ final class RhythmAudioSchedule {
     return RhythmAudioSchedule._(List.unmodifiable(events));
   }
 
+  /// Ordered by song position.
   final List<RhythmAudioEvent> events;
+
+  /// Index of the first event strictly after [position]; events at or before
+  /// it have already sounded when playback (re)starts there.
+  int firstIndexAfter(Duration position) {
+    var low = 0;
+    var high = events.length;
+    while (low < high) {
+      final middle = low + ((high - low) >> 1);
+      if (events[middle].position <= position) {
+        low = middle + 1;
+      } else {
+        high = middle;
+      }
+    }
+    return low;
+  }
 
   static Duration _tickDurationAt(RhythmChart chart, double beat) =>
       chart.timeline.durationAtBeat(beat + chart.tickBeats) -
