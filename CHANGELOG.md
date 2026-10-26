@@ -6,6 +6,8 @@ by `tool/release/release.py`.
 
 ## Unreleased
 
+## 0.3.0 "Precision Cut" - 2026-10-26
+
 ### Added
 
 - Every tap snaps the tweezers, hair or no hair: the jaws shut and they
