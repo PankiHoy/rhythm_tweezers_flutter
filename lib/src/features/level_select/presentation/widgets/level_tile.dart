@@ -7,14 +7,17 @@ import 'package:flutter/services.dart';
 import '../../../../core/audio/ui_audio.dart';
 import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
+import '../../../levels/domain/game_mode.dart';
 import '../../../levels/presentation/level_names.dart';
+import '../../../levels/presentation/mode_presentation.dart';
 import '../../../progress/presentation/rank_presentation.dart';
 import '../level_select_view_model.dart';
 import 'level_plaque.dart';
 import 'level_tile_art.dart';
 
 /// One selectable level: its sticker art, number badge, and a plaque with
-/// the title and best result. Locked tiles shake instead of opening.
+/// the title and best Normal result; a corner badge marks a Hard clear.
+/// Locked tiles shake instead of opening.
 final class LevelTile extends StatefulWidget {
   const LevelTile({
     super.key,
@@ -64,7 +67,6 @@ class _LevelTileState extends State<LevelTile>
   void _activate() {
     if (widget.tile.unlocked) {
       unawaited(HapticFeedback.selectionClick());
-      UiAudioScope.of(context).play(UiSound.levelStart);
       widget.onSelect();
     } else {
       unawaited(HapticFeedback.heavyImpact());
@@ -140,6 +142,19 @@ class _LevelTileState extends State<LevelTile>
                           top: -12,
                           child: LevelNumberBadge(number: entry.number),
                         ),
+                        if (tile.modeState(GameMode.hard).progress
+                            case final hard? when hard.cleared && tile.unlocked)
+                          Positioned(
+                            right: -12,
+                            top: -12,
+                            child: _HardClearBadge(
+                              color: rankColor(
+                                RhythmPalette.of(context),
+                                hard.bestRank,
+                                perfect: hard.perfectCleared,
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -183,5 +198,27 @@ class _LevelTileState extends State<LevelTile>
     return required == null
         ? ''
         : brand.menu.perfectToUnlock(required.displayName(brand.menu));
+  }
+}
+
+/// Round sticker in the tile's corner, tinted with the best Hard rank.
+final class _HardClearBadge extends StatelessWidget {
+  const _HardClearBadge({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = RhythmPalette.of(context);
+    return Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: color,
+        shape: CircleBorder(side: BorderSide(color: palette.ink, width: 3.5)),
+      ),
+      child: Icon(GameMode.hard.icon, size: 28, color: palette.surface),
+    );
   }
 }

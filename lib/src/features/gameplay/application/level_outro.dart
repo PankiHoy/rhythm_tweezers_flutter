@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../core/diagnostics/app_logger.dart';
+import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_id.dart';
 import '../../progress/application/level_progress_store.dart';
 import '../domain/performance_review.dart';
@@ -26,6 +27,7 @@ final class LevelOutro {
     required this._levelId,
     required this._audio,
     required this._logger,
+    this._mode = GameMode.normal,
     this._resultRecorder,
   });
 
@@ -34,7 +36,12 @@ final class LevelOutro {
   /// the song has ended (bounded by the chart end).
   static const celebrationDuration = Duration(milliseconds: 2400);
 
+  /// Whatever is left of the song fades out under the results rather than
+  /// cutting off.
+  static const songFadeOut = Duration(milliseconds: 600);
+
   final LevelId _levelId;
+  final GameMode _mode;
   final RhythmAudioEngine _audio;
   final AppLogger _logger;
   final LevelResultRecorder? _resultRecorder;
@@ -46,7 +53,7 @@ final class LevelOutro {
     final review = run.finish(position);
     RecordedResult? recorded;
     try {
-      recorded = _resultRecorder?.record(_levelId, review.result);
+      recorded = _resultRecorder?.record(_levelId, _mode, review.result);
     } catch (error, stackTrace) {
       _logger.error(
         'Could not record the level result.',
@@ -69,5 +76,5 @@ final class LevelOutro {
   }
 
   /// Silences whatever is left of the song once the results are due.
-  void end() => unawaited(_audio.stopSong());
+  void end() => unawaited(_audio.stopSong(fadeOut: songFadeOut));
 }

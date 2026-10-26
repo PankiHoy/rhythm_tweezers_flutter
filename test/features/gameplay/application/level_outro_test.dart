@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/application/gameplay_run.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/application/level_outro.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/application/song_end_signal.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/game_mode.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
 
 import '../../../support/chart_fixtures.dart';
@@ -44,10 +45,32 @@ void main() {
 
     expect(outcome.review.result.score, 100);
     expect(outcome.review.result.isPerfect, isTrue);
-    expect(recorder.calls.single, (_levelId, outcome.review.result));
+    expect(recorder.calls.single, (
+      _levelId,
+      GameMode.normal,
+      outcome.review.result,
+    ));
     expect(outcome.recorded, same(recorder.lastResult));
     expect(audio.longPullStops, 1, reason: 'no pull voice outlives the run');
     expect(audio.celebrations, 0);
+  });
+
+  test('a Hard outro records its result under Hard', () {
+    final outcome = LevelOutro(
+      levelId: _levelId,
+      mode: GameMode.hard,
+      audio: audio,
+      logger: logger,
+      resultRecorder: recorder,
+    ).conclude(perfectRun(), _chart.duration);
+
+    expect(recorder.calls.single.$2, GameMode.hard);
+    expect(outcome.review.result.isPerfect, isTrue);
+  });
+
+  test('the results fade out what is left of the song', () {
+    outro().end();
+    expect(audio.lastStopFade, LevelOutro.songFadeOut);
   });
 
   test('an unbound recorder leaves the outcome without progress', () {

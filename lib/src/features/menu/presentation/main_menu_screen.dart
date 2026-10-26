@@ -12,11 +12,17 @@ import '../../gameplay/presentation/rendering/vegetable_portrait_painter.dart';
 import '../../gameplay/presentation/widgets/vegetable_portrait.dart';
 
 /// Title-card main menu: sky, a garden bed of the skin's vegetables bobbing
-/// to the beat, and the logo with a single Play sticker.
+/// to the beat, and the logo with a Play sticker; a small corner button
+/// replays the onboarding.
 final class MainMenuScreen extends StatefulWidget {
-  const MainMenuScreen({super.key, required this.onPlay});
+  const MainMenuScreen({
+    super.key,
+    required this.onPlay,
+    required this.onHowToPlay,
+  });
 
   final VoidCallback onPlay;
+  final VoidCallback onHowToPlay;
 
   @override
   State<MainMenuScreen> createState() => _MainMenuScreenState();
@@ -124,6 +130,22 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                             ),
                             onPressed: widget.onPlay,
                           ),
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: FadeTransition(
+                        opacity: _entrance,
+                        child: ChunkyButton(
+                          label: brand.menu.howToPlay,
+                          icon: Icons.school_rounded,
+                          fontSize: 17,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 9,
+                          ),
+                          onPressed: widget.onHowToPlay,
                         ),
                       ),
                     ),

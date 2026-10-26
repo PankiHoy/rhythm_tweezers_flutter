@@ -37,6 +37,8 @@ Future<void> main() async {
     createGameplayViewModel: composition.createGameplayViewModel,
     stageSprites: composition.skin.stage,
     isLevelPlayable: composition.isLevelPlayable,
+    shouldOnboard: composition.shouldOnboard,
+    onOnboardingFinished: composition.onboarding.complete,
   );
   runApp(
     RhythmTweezersApp(

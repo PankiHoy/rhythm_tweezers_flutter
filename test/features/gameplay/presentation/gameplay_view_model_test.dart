@@ -10,6 +10,7 @@ import 'package:rhythm_tweezers/src/features/gameplay/application/gameplay_level
 import 'package:rhythm_tweezers/src/features/gameplay/application/level_outro.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/gameplay_state.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/gameplay_view_model.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/stage_background_painter.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/widgets/gameplay_overlay.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/widgets/garden_stage.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
@@ -211,10 +212,18 @@ void main() {
     await tester.pump();
 
     expect(find.byType(GardenStage), findsOneWidget);
+    // The static background and the per-frame canvas repaint separately.
     expect(
       find.descendant(
         of: find.byType(GardenStage),
         matching: find.byType(RepaintBoundary),
+      ),
+      findsNWidgets(2),
+    );
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is CustomPaint && widget.painter is StageBackgroundPainter,
       ),
       findsOneWidget,
     );

@@ -1,36 +1,68 @@
 import 'package:flutter/foundation.dart';
 
+import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_catalog.dart';
 import '../../levels/domain/level_unlock_policy.dart';
 import '../../progress/domain/level_progress.dart';
 
+/// One mode of a level as the mode picker shows it.
 @immutable
-final class LevelTileState {
-  const LevelTileState({
-    required this.entry,
+final class ModeSlotState {
+  const ModeSlotState({
+    required this.mode,
     required this.progress,
-    required this.unlocked,
-    this.requiredLevel,
+    required this.open,
   });
 
-  final LevelEntry entry;
+  final GameMode mode;
   final LevelProgress? progress;
+  final bool open;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ModeSlotState &&
+      other.mode == mode &&
+      other.progress == progress &&
+      other.open == open;
+
+  @override
+  int get hashCode => Object.hash(mode, progress, open);
+}
+
+@immutable
+final class LevelTileState {
+  LevelTileState({
+    required this.entry,
+    required this.unlocked,
+    required Iterable<ModeSlotState> modes,
+    this.requiredLevel,
+  }) : modes = List.unmodifiable(modes);
+
+  final LevelEntry entry;
   final bool unlocked;
+
+  /// Every mode in [GameMode] order.
+  final List<ModeSlotState> modes;
 
   /// Level whose perfect clear opens this one, while it is still locked.
   final LevelEntry? requiredLevel;
+
+  ModeSlotState modeState(GameMode mode) => modes[mode.index];
+
+  /// Normal progress; the tile's plaque shows it.
+  LevelProgress? get progress => modeState(GameMode.normal).progress;
 
   @override
   bool operator ==(Object other) =>
       other is LevelTileState &&
       other.entry.id == entry.id &&
-      other.progress == progress &&
       other.unlocked == unlocked &&
+      listEquals(other.modes, modes) &&
       other.requiredLevel?.id == requiredLevel?.id;
 
   @override
   int get hashCode =>
-      Object.hash(entry.id, progress, unlocked, requiredLevel?.id);
+      Object.hash(entry.id, unlocked, Object.hashAll(modes), requiredLevel?.id);
 }
 
 /// Projects the catalog and live progress into selectable tiles.
@@ -64,8 +96,15 @@ final class LevelSelectViewModel {
     final unlocked = _unlockPolicy.isOpen(entry, snapshot);
     return LevelTileState(
       entry: entry,
-      progress: snapshot[entry.id],
       unlocked: unlocked,
+      modes: [
+        for (final mode in GameMode.values)
+          ModeSlotState(
+            mode: mode,
+            progress: snapshot.of(entry.id, mode),
+            open: _unlockPolicy.isModeOpen(entry, mode, snapshot),
+          ),
+      ],
       requiredLevel: switch (entry.unlock) {
         PerfectClearRequirement(:final levelId)
             when entry.available && !unlocked =>

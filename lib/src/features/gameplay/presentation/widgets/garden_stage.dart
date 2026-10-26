@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/skin/game_skin.dart';
 import '../rendering/garden_assets.dart';
 import '../rendering/garden_painter.dart';
+import '../rendering/stage_background_painter.dart';
 import '../stage/pluck_effect_event.dart';
 import '../stage/stage_scene_view.dart';
 import 'stage_art_scope.dart';
@@ -121,10 +122,10 @@ class _GardenStageState extends State<GardenStage> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        RawImage(
-          image: assets.background,
-          fit: BoxFit.cover,
-          filterQuality: FilterQuality.medium,
+        RepaintBoundary(
+          child: CustomPaint(
+            painter: StageBackgroundPainter(assets.background),
+          ),
         ),
         RepaintBoundary(
           child: CustomPaint(

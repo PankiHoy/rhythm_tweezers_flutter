@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'stage_geometry.dart';
+
 /// Source rectangles inside the hair atlas (`StageSpriteSet.hairSheet`).
 ///
 /// A replacement skin has to keep this layout or ship its own table. The
@@ -71,4 +73,24 @@ abstract final class FaceAtlasRegions {
     Rect.fromLTWH(171, 970, 149, 148),
     Rect.fromLTWH(1, 970, 166, 167),
   ];
+}
+
+/// How each body sprite sits against the onion, in the skin's body order
+/// (onion, turnip, potato), as measured on the reference game: every body
+/// keeps its own aspect ratio, and the potato rides higher.
+abstract final class BodyAtlasLayouts {
+  static const bodies = [
+    BodyLayout(),
+    BodyLayout(scale: 1.009, top: -1.5),
+    BodyLayout(scale: 1.012, top: -36),
+  ];
+
+  static BodyLayout forBody(int index) => bodies[index % bodies.length];
+}
+
+/// The background sprite: its art without the padding around it, and the
+/// horizontal shift (twelve triangles) after which its pattern repeats.
+abstract final class BackgroundAtlasLayout {
+  static const art = Rect.fromLTRB(2, 2, 1921, 1081);
+  static const patternRepeat = 1717.0;
 }

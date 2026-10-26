@@ -14,6 +14,7 @@ final class AppBrand {
     required this.ranks,
     required this.judge,
     required this.menu,
+    required this.onboarding,
   });
 
   final String displayName;
@@ -25,6 +26,7 @@ final class AppBrand {
   final RankLabels ranks;
   final JudgeLines judge;
   final MenuCopy menu;
+  final OnboardingCopy onboarding;
 
   static AppBrand of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<BrandScope>();
@@ -97,6 +99,13 @@ final class MenuCopy {
     required this.levelLabel,
     required this.perfectToUnlock,
     required this.unlocked,
+    required this.normal,
+    required this.hard,
+    required this.normalSummary,
+    required this.hardSummary,
+    required this.hardLocked,
+    required this.hardUnlocked,
+    required this.howToPlay,
   });
 
   final String play;
@@ -130,6 +139,64 @@ final class MenuCopy {
 
   /// Banner shown when a result opens another level.
   final String Function(String levelTitle) unlocked;
+
+  /// Mode names and their one-line summaries in the mode picker.
+  final String normal;
+  final String hard;
+  final String normalSummary;
+  final String hardSummary;
+
+  /// Lock hint on Hard until Normal is perfected.
+  final String hardLocked;
+
+  /// Banner shown when a result opens Hard for the level.
+  final String hardUnlocked;
+
+  /// Menu entry that replays the onboarding.
+  final String howToPlay;
+}
+
+/// The first-launch explainer cards.
+final class OnboardingCopy {
+  const OnboardingCopy({
+    required this.skip,
+    required this.next,
+    required this.letsGo,
+    required this.welcomeTitle,
+    required this.welcomeBody,
+    required this.shortTitle,
+    required this.shortBody,
+    required this.curlyTitle,
+    required this.curlyBody,
+    required this.normalTitle,
+    required this.normalBody,
+    required this.hardTitle,
+    required this.hardBody,
+    required this.rememberTitle,
+    required this.rememberBody,
+    required this.readyTitle,
+    required this.readyBody,
+  });
+
+  final String skip;
+  final String next;
+  final String letsGo;
+  final String welcomeTitle;
+  final String welcomeBody;
+  final String shortTitle;
+  final String shortBody;
+  final String curlyTitle;
+  final String curlyBody;
+  final String normalTitle;
+  final String normalBody;
+  final String hardTitle;
+  final String hardBody;
+
+  /// The memory mechanic's player-facing name and explanation.
+  final String rememberTitle;
+  final String rememberBody;
+  final String readyTitle;
+  final String readyBody;
 }
 
 final class BrandScope extends InheritedWidget {

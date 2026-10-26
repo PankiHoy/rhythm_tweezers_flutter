@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/game_mode.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_catalog.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_level.dart';
@@ -124,6 +125,36 @@ void main() {
       expect(parsed.packages.keys, [LevelId('b')]);
       expect(package.chartAssetPath, 'levels/b/remix.json');
       expect(package.musicAssetPath, 'levels/b/music.mp3');
+    });
+
+    test('an unlock rule may name the mode of the perfect', () {
+      const playable =
+          '"package": "levels/x", "chart": "remix.json", "music": "m.mp3"';
+      final parsed = BundledCatalogManifest.parse(
+        manifest('''
+          {"id": "a", $playable},
+          {"id": "b", $playable, "unlock": {"perfect": "a", "mode": "hard"}}
+        '''),
+      );
+
+      expect(
+        parsed.catalog.entries.last.unlock,
+        PerfectClearRequirement(LevelId('a'), mode: GameMode.hard),
+      );
+      for (final rule in [
+        '{"perfect": "a", "mode": "expert"}',
+        '{"perfect": "a", "speed": 2}',
+      ]) {
+        expect(
+          () => BundledCatalogManifest.parse(
+            manifest(
+              '{"id": "a", $playable}, {"id": "b", $playable, "unlock": $rule}',
+            ),
+          ),
+          throwsFormatException,
+          reason: rule,
+        );
+      }
     });
 
     test('rejects manifests that would hide or break a level', () {

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../levels/domain/rhythm_chart.dart';
 import '../domain/cue_tone_sequence.dart';
 import '../domain/game_session.dart';
+import '../domain/mode_rules.dart';
 import '../domain/performance_review.dart';
 import '../domain/remember_cover_sequence.dart';
 
@@ -14,19 +15,24 @@ final class GameplayRun {
   GameplayRun(
     this.chart, {
     required math.Random random,
-    TimingWindows windows = const TimingWindows(),
-  }) : session = GameSession(chart, windows: windows),
-       coverModes = buildRememberCoverSequence(chart, random: random),
+    ModeRules rules = ModeRules.normal,
+    Map<int, RememberCoverMode>? authoredCovers,
+  }) : session = GameSession(chart, windows: rules.windows),
+       coverModes = !rules.remember
+           ? const {}
+           : authoredCovers ??
+                 buildRememberCoverSequence(chart, random: random),
        _cueTones = buildCueToneSequence(chart),
        // Late hits on the final hair are still judged before the celebration.
        performanceEnd =
            chart.timeline.durationAtBeat(chart.performanceEndBeat) +
-           windows.near;
+           rules.windows.near;
 
   final RhythmChart chart;
   final GameSession session;
 
-  /// Remember cover per section index, fixed for the whole run.
+  /// Remember cover per section index, fixed for the whole run; empty when
+  /// the mode plays without covers.
   final Map<int, RememberCoverMode> coverModes;
   final Map<int, int> _cueTones;
 

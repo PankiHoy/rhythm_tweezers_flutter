@@ -66,6 +66,7 @@ final class GameplayOverlay extends StatelessWidget {
                 title: viewModel.level?.displayName(AppBrand.of(context).menu),
                 levelNumber: viewModel.level?.number,
                 loading: state.phase == GameplayPhase.loading,
+                mode: viewModel.mode,
               ),
             ),
           ),

@@ -4,6 +4,48 @@ All notable changes to Rhythm Tweezers are documented here. Releases follow
 [Semantic Versioning](https://semver.org/), with an independent monotonically
 increasing Flutter build number after `+`.
 
+## Unreleased
+
+### Added
+
+- Normal and Hard modes. Hard has tighter timing windows and the Remember
+  leaves (called Mystery Leaves on screen), and opens per level after a
+  Perfect on Normal. A mode picker opens from each level tile, and a tile
+  shows a badge once Hard is cleared.
+- First-launch onboarding: illustrated cards on short and curly hairs, the
+  modes, and Mystery Leaves, each with a live stage preview drawn with the
+  skin's sprites. Skippable and replayable from the menu; "Let's go!" fades
+  into the level list.
+- The pause menu and run endings fade the music out instead of cutting it.
+
+### Changed
+
+- Stage proportions measured on the reference game (Rhythm Tweezers 3):
+  the onion is 0.90 of the screen height with its top at the screen edge;
+  hairs, tweezers, and curly loops are drawn at the body's sprite scale; the
+  beard follows a measured ellipse; turnip and potato keep their own
+  proportions; the leaves and hand sit where the reference puts them, with
+  the fingers over the stem; and the background fills the screen height with
+  its pattern continued at the sides of wide screens.
+- The tweezers fly in before each response along the reference game's
+  parabola: from above the top-left edge, swinging left and then in to the
+  first hair while turning to the beard's angle, instead of appearing at the
+  beard. The curly hair keeps its original look, scaled with the stage.
+- Normal no longer covers the beard; Remember belongs to Hard.
+- Progress is saved per mode under a new key; earlier saves load as Normal.
+- The level list's tile row scrolls under the notch and home indicator.
+- Rewritten mode and judge copy.
+- `GameplayScreen` shares its stage, input, and ticker through
+  `PlayableStage`.
+
+### Fixed
+
+- A pluck sound right before a pause was cut off.
+- The background's padding could show as a dark edge; only its art is drawn.
+- Turnip and potato bodies were stretched to the onion's shape.
+- The tweezers now pass under the Remember leaves, as in the reference game,
+  instead of being drawn over them.
+
 ## 0.2.0 "Salon Opening" - 2026-10-25
 
 ### Added

@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/animation.dart';
@@ -6,6 +5,7 @@ import 'package:flutter/animation.dart';
 import '../../../levels/domain/rhythm_chart.dart';
 import '../../domain/game_session.dart';
 import '../stage/stage_scene_view.dart';
+import 'curly_hair_shape.dart';
 import 'garden_sprite_regions.dart';
 import 'sprite_drawing.dart';
 import 'stage_geometry.dart';
@@ -111,13 +111,14 @@ final class HairRenderer {
   ) {
     const frames = HairAtlasRegions.curlyLoopFrames;
     final eased = Curves.easeOutCubic.transform(progress.clamp(0.0, 1.0));
-    final length = placement.length * 1.22 * eased;
+    final length = placement.length * CurlyHairShape.lengthFactor * eased;
     if (length <= 0) return;
     _drawCurlyParts(
       canvas,
       anchor: placement.anchor,
       direction: placement.direction,
       length: length,
+      placement: placement,
       loopProgress: eased,
       loopFrame:
           frames[(eased * frames.length).floor().clamp(0, frames.length - 1)],
@@ -150,6 +151,7 @@ final class HairRenderer {
       anchor: placement.anchor,
       direction: delta / delta.distance,
       length: delta.distance,
+      placement: placement,
       loopProgress: 1 - eased,
       loopFrame:
           frames[((1 - eased) * (frames.length - 1)).round().clamp(
@@ -165,17 +167,23 @@ final class HairRenderer {
     required Offset anchor,
     required Offset direction,
     required double length,
+    required HairPlacement placement,
     required double loopProgress,
     required Rect loopFrame,
     required bool flipX,
   }) {
     const stem = HairAtlasRegions.curlyStem;
+    final shape = CurlyHairShape.of(
+      hairLength: placement.length,
+      length: length,
+      loopProgress: loopProgress,
+    );
     canvas.save();
     canvas.translate(anchor.dx, anchor.dy);
     canvas.rotate(spriteRotationFor(direction));
     if (flipX) canvas.scale(-1, 1);
 
-    final stemWidth = math.min(stem.width / stem.height * length * 1.55, 10.0);
+    final stemWidth = shape.stemWidth;
     canvas.drawImageRect(
       _atlas,
       stem,
@@ -183,12 +191,14 @@ final class HairRenderer {
       _paint,
     );
     if (loopProgress > 0.03) {
-      final diameter = math.min(length * 0.46, 35.0) * loopProgress;
-      final center = Offset(diameter * 0.38, length * 0.34);
       canvas.drawImageRect(
         _atlas,
         loopFrame,
-        Rect.fromCenter(center: center, width: diameter, height: diameter),
+        Rect.fromCenter(
+          center: shape.loopCenter,
+          width: shape.loopDiameter,
+          height: shape.loopDiameter,
+        ),
         _paint,
       );
     }

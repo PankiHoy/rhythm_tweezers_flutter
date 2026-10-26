@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/audio/ui_audio.dart';
 import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
+import '../../../levels/domain/game_mode.dart';
 import '../../../levels/presentation/level_names.dart';
 import '../../../progress/application/level_progress_store.dart';
 import '../../../progress/domain/level_result.dart';
@@ -140,6 +141,8 @@ class _ResultsViewState extends State<ResultsView>
     final review = widget.review;
     final result = review.result;
     final unlocked = widget.recorded?.newlyUnlocked ?? const [];
+    final openedHard =
+        widget.recorded?.newlyOpenedModes.contains(GameMode.hard) ?? false;
 
     final screen = GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -203,11 +206,13 @@ class _ResultsViewState extends State<ResultsView>
                   opacity: _actions,
                   child: ResultActions(
                     enabled: _actions,
-                    unlockedBanner: unlocked.isEmpty
-                        ? null
-                        : brand.menu.unlocked(
+                    unlockedBanner: unlocked.isNotEmpty
+                        ? brand.menu.unlocked(
                             unlocked.first.displayName(brand.menu),
-                          ),
+                          )
+                        : openedHard
+                        ? brand.menu.hardUnlocked
+                        : null,
                     retryLabel: brand.menu.retry,
                     exitLabel: brand.menu.levels,
                     onRetry: widget.onRetry,

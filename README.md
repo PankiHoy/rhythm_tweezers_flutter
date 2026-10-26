@@ -32,14 +32,20 @@ short-hair, curly-hair, section reaction, and memory cover mechanics.
 - Smooth pincer movement derived from chart BPM and section progress.
 - Sprite-based vegetable, face, hair, pincer, and pluck-effect rendering.
 - Progressive face reactions and alternating vegetable skins between sections.
-- Optional full or partial Remember covers for memory sections.
+- Normal and Hard modes per level. Hard tightens the timing windows and adds
+  full or partial Remember covers ("Mystery Leaves") over the beard; it opens once the level is
+  perfected on Normal. Best results are kept per mode.
+- First-launch onboarding: illustrated cards (short hairs, curly hairs,
+  Normal, Hard, Mystery Leaves) with live stage previews. It can be skipped
+  and replayed from the menu.
 - Pause/resume handling with a READY/GO count-in after interruptions.
 - Landscape-only, full-screen gameplay for iOS and Android.
 - Splash screen with a minimum display time; a title-card main menu (sky,
   garden bed of the skin's vegetables hopping to the beat); and a game-select
   style level screen (striped backdrop, ribbon header, illustrated sticker
   tiles with a best-rank stamp, mystery silhouettes for locked levels).
-- Two bundled levels; Level 2 unlocks after a Perfect on Level 1.
+- Two bundled levels; Level 2 unlocks after a Perfect on Level 1 (Normal).
+  Choosing a level pops a mode picker with each mode's best result.
 - In-game HUD in the reference style: a vegetable counter in the bottom-left
   corner showing how many vegetables are left, including the current one.
 - Judge-style results: a name tag, up to three remarks revealed in turn, and a
@@ -211,13 +217,14 @@ flutter test
 The test suite covers chart parsing, the level catalog, variable-tempo
 conversion, timing windows, hold behaviour, scoring and judge remarks, progress
 persistence and unlocks, audio scheduling, tone sequencing, lifecycle handling,
-HUD update frequency, sprite-stage rendering, and the splash, level-select,
+HUD update frequency, sprite-stage rendering, game modes and their unlocks,
+onboarding cards, and the splash, level-select, mode-picker, onboarding,
 results, and locked-route flows.
 
 ## Current scope
 
-Two bundled levels are playable through the menu. The next items are pause
-Restart/Exit, Normal/Hard modes, user-imported levels, and onboarding; see
+Two bundled levels are playable through the menu in Normal and Hard. The next
+items are filling the reserved level slots and importing user levels; see
 [the roadmap](docs/roadmap.md). See [the release checklist](docs/release_checklist.md)
 for the external credentials, licensed assets, and store metadata still needed.
 

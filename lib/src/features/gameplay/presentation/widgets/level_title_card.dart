@@ -4,6 +4,8 @@ import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../../core/ui/widgets/outlined_text.dart';
 import '../../../../core/ui/widgets/scenery.dart';
+import '../../../levels/domain/game_mode.dart';
+import '../../../levels/presentation/mode_presentation.dart';
 import '../rendering/vegetable_portrait_painter.dart';
 import 'vegetable_portrait.dart';
 
@@ -14,6 +16,7 @@ final class LevelTitleCard extends StatelessWidget {
     required this.title,
     required this.levelNumber,
     required this.loading,
+    this.mode = GameMode.normal,
   });
 
   /// Falls back to the product name for a level outside the catalog.
@@ -22,6 +25,9 @@ final class LevelTitleCard extends StatelessWidget {
 
   /// Shows the spinner; it leaves the tree with the loading phase.
   final bool loading;
+
+  /// Hard runs carry a mode sticker under the title.
+  final GameMode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -40,14 +46,24 @@ final class LevelTitleCard extends StatelessWidget {
                 child: Transform.rotate(
                   angle: -0.04,
                   alignment: Alignment.topLeft,
-                  child: OutlinedText(
-                    title ?? brand.displayName,
-                    style: RhythmType.display(68),
-                    fill: palette.titleFill,
-                    stroke: palette.titleStroke,
-                    strokeWidth: 10,
-                    halo: palette.titleHalo,
-                    haloWidth: 5,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      OutlinedText(
+                        title ?? brand.displayName,
+                        style: RhythmType.display(68),
+                        fill: palette.titleFill,
+                        stroke: palette.titleStroke,
+                        strokeWidth: 10,
+                        halo: palette.titleHalo,
+                        haloWidth: 5,
+                      ),
+                      if (mode != GameMode.normal) ...[
+                        const SizedBox(height: 12),
+                        _ModeSticker(mode: mode),
+                      ],
+                    ],
                   ),
                 ),
               ),
@@ -74,6 +90,38 @@ final class LevelTitleCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+final class _ModeSticker extends StatelessWidget {
+  const _ModeSticker({required this.mode});
+
+  final GameMode mode;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = RhythmPalette.of(context);
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: mode.tint(palette),
+        shape: StadiumBorder(side: BorderSide(color: palette.ink, width: 3)),
+        shadows: [BoxShadow(color: palette.ink, offset: const Offset(0, 4))],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(mode.icon, size: 26, color: palette.ink),
+            const SizedBox(width: 6),
+            Text(
+              mode.label(AppBrand.of(context).menu),
+              style: RhythmType.display(26, color: palette.ink),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -28,46 +28,60 @@ final class HairPlacement {
 
 /// Layout of the vegetable body and its beard for one canvas size.
 ///
+/// Proportions follow the reference game (Rhythm Tweezers 3), measured on its
+/// 16:9 frames: the onion is 0.90 of the screen height with its top at the
+/// screen edge, hairs, tweezers, and leaves are drawn at the body's sprite
+/// scale, and the beard is an ellipse arc. On screens wider than 16:9 the
+/// stage keeps its height-based size and shows more background at the sides.
+///
 /// Everything size-dependent is computed once here; the painter keeps one
 /// instance until the canvas is resized. Hair roots never move, so their
 /// placements are memoized per cue.
 final class StageGeometry {
-  StageGeometry(this.size)
-    : bodyHeight = _bodyHeightFor(size),
-      bodyTop = -size.height * 0.12,
-      hairLength = math.min(size.height * 0.22, 72.0),
-      longHairPullDistance = math.min(size.height * 0.16, 54.0);
+  StageGeometry(this.size) : bodyHeight = _bodyHeightFor(size) {
+    bodyTop = bodyHeight * _bodyTopFraction;
+  }
 
-  /// Pixel size of the authored body sprites all source points refer to.
+  /// Pixel size of the onion sprite that all body source points refer to.
   static const _sourceWidth = 912.0;
   static const _sourceHeight = 976.0;
 
-  /// Authored Y of the beard line, sampled evenly from left to right.
-  static const _beardY = <double>[
-    463,
-    502,
-    540,
-    573,
-    602,
-    625,
-    643,
-    657,
-    668,
-    658,
-    644,
-    622,
-    598,
-    568,
-    533,
-    493,
-    450,
-  ];
+  /// The onion's height against the screen's, and against its width for
+  /// screens narrower than 16:9.
+  static const _bodyHeightPerScreenHeight = 0.9001;
+  static const _bodyHeightPerScreenWidth = _bodyHeightPerScreenHeight * 9 / 16;
+
+  /// The onion's top sits just above the screen edge.
+  static const _bodyTopFraction = -0.0047;
+
+  /// Beard ellipse in body source pixels: hairs grow from its lower arc,
+  /// from progress 0 on the left to 1 on the right, pointing away from its
+  /// centre.
+  static const _beardCenter = Offset(453, 230);
+  static const _beardRadiusX = 474.0;
+  static const _beardRadiusY = 412.0;
+  static const _beardSweep = 1.786;
+
+  /// Roots sit this far inside the beard line, in body source pixels, so a
+  /// hair never shows a gap at its base.
+  static const _rootTuck = 2.25;
+
+  /// A full-grown short hair, in body source pixels: the atlas frame at the
+  /// body's own scale.
+  static const _hairSourceLength = 150.0;
+
+  /// The tweezers' length in body source pixels.
+  static const _pincerSourceHeight = 165.0;
+
+  /// How far a curly hair is pulled before it lets go, against hair length.
+  static const _pullPerHairLength = 0.75;
+
+  /// The leaves are drawn slightly larger than the body's sprite scale.
+  static const _coverPerBodyScale = 1.063;
 
   final Size size;
   final double bodyHeight;
-  final double bodyTop;
-  final double hairLength;
-  final double longHairPullDistance;
+  late final double bodyTop;
 
   late final double bodyWidth = bodyHeight * _sourceWidth / _sourceHeight;
   late final double bodyLeft = (size.width - bodyWidth) / 2;
@@ -78,14 +92,35 @@ final class StageGeometry {
     bodyWidth,
     bodyHeight,
   );
+  late final double hairLength = _hairSourceLength * bodyScale;
+  late final double longHairPullDistance = hairLength * _pullPerHairLength;
+  late final double pincerHeight = _pincerSourceHeight * bodyScale;
+
+  /// Scale of the Remember cover sprites.
+  late final double coverScale = bodyScale * _coverPerBodyScale;
   final Map<HairCue, HairPlacement> _cuePlacements = Map.identity();
 
-  static double _bodyHeightFor(Size size) =>
-      math.min(size.height * 1.15, size.width * 0.58);
+  static double _bodyHeightFor(Size size) => math.min(
+    size.height * _bodyHeightPerScreenHeight,
+    size.width * _bodyHeightPerScreenWidth,
+  );
 
-  /// Maps a point of the authored body sprite onto the canvas.
+  /// Maps a point of the onion sprite onto the canvas.
   Offset bodySourcePoint(Offset point) =>
       Offset(bodyLeft + point.dx * bodyScale, bodyTop + point.dy * bodyScale);
+
+  /// Where a body sprite of [imageSize] is drawn: at its own aspect ratio,
+  /// centred on the onion, scaled and lifted by its [layout].
+  Rect bodyRectFor(Size imageSize, BodyLayout layout) {
+    final scale = bodyScale * layout.scale;
+    final width = imageSize.width * scale;
+    return Rect.fromLTWH(
+      bodyRect.center.dx - width / 2,
+      bodyTop + layout.top * bodyScale,
+      width,
+      imageSize.height * scale,
+    );
+  }
 
   HairPlacement placementForCue(HairCue cue, RhythmSection section) =>
       _cuePlacements[cue] ??= placementAt(section.visualProgressForCue(cue));
@@ -93,31 +128,27 @@ final class StageGeometry {
   /// Placement at [progress] along the beard, 0 on the left and 1 on the
   /// right; values outside that range continue the curve.
   HairPlacement placementAt(double progress) {
-    final before = _beardPoint(progress - 0.001);
-    final after = _beardPoint(progress + 0.001);
-    final tangent = after - before;
-    final rawNormal = Offset(-tangent.dy, tangent.dx);
-    final direction = rawNormal / rawNormal.distance;
-    final anchor = _beardPoint(progress) - direction * 1.5;
+    final angle = math.pi / 2 + _beardSweep * (0.5 - progress);
+    final source = Offset(
+      _beardCenter.dx + _beardRadiusX * math.cos(angle),
+      _beardCenter.dy + _beardRadiusY * math.sin(angle),
+    );
+    final radial = source - _beardCenter;
+    final direction = radial / radial.distance;
     return HairPlacement(
-      anchor: anchor,
+      anchor: bodySourcePoint(source) - direction * (_rootTuck * bodyScale),
       direction: direction,
       length: hairLength,
     );
   }
+}
 
-  Offset _beardPoint(double progress) {
-    final angle = math.pi * (0.85 - progress * 0.70);
-    final sourceX = 456 + 375 * math.cos(angle);
-    final scaledIndex = progress * (_beardY.length - 1);
-    final lower = scaledIndex.floor().clamp(0, _beardY.length - 2);
-    final fraction = scaledIndex - lower;
-    final sourceY =
-        _beardY[lower] + (_beardY[lower + 1] - _beardY[lower]) * fraction;
-    final centerLift = 4.5 * math.sin(math.pi * progress.clamp(0.0, 1.0));
-    return Offset(
-      bodyLeft + sourceX / _sourceWidth * bodyWidth,
-      bodyTop + sourceY / _sourceHeight * bodyHeight - centerLift,
-    );
-  }
+/// How one body sprite sits against the onion that the face and beard are
+/// laid out on: [scale] against the onion's sprite scale, and [top] in onion
+/// source pixels.
+final class BodyLayout {
+  const BodyLayout({this.scale = 1, this.top = 0});
+
+  final double scale;
+  final double top;
 }

@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/diagnostics/app_logger.dart';
 import '../../levels/application/level_library.dart';
+import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_catalog.dart';
 import '../../levels/domain/level_id.dart';
+import '../../levels/domain/level_unlock_policy.dart';
 import '../domain/level_progress.dart';
 import '../domain/level_result.dart';
 import 'level_progress_repository.dart';
@@ -16,18 +18,24 @@ final class RecordedResult {
     required this.result,
     required this.isNewBest,
     required this.newlyUnlocked,
+    this.newlyOpenedModes = const [],
   });
 
   final LevelResult result;
 
-  /// Beat an earlier score; a first play is never a new best.
+  /// Beat an earlier score in the same mode; a first play is never a new
+  /// best.
   final bool isNewBest;
   final List<LevelEntry> newlyUnlocked;
+
+  /// Modes of the played level that this result opened, such as Hard after
+  /// a Perfect on Normal.
+  final List<GameMode> newlyOpenedModes;
 }
 
 /// Port consumed by gameplay so it never depends on how progress is stored.
 abstract interface class LevelResultRecorder {
-  RecordedResult record(LevelId id, LevelResult result);
+  RecordedResult record(LevelId id, GameMode mode, LevelResult result);
 }
 
 /// In-memory source of truth for progress, persisted in the background.
@@ -68,16 +76,17 @@ final class LevelProgressStore implements LevelResultRecorder {
   }
 
   @override
-  RecordedResult record(LevelId id, LevelResult result) {
+  RecordedResult record(LevelId id, GameMode mode, LevelResult result) {
     final before = _progress.value;
-    final after = before.withResult(id, result);
+    final after = before.withResult(id, result, mode: mode);
     _progress.value = after;
     _persist(after);
-    final previousBest = before[id]?.bestScore;
+    final previousBest = before.of(id, mode)?.bestScore;
     return RecordedResult(
       result: result,
       isNewBest: previousBest != null && result.score > previousBest,
       newlyUnlocked: _library.catalog?.newlyUnlocked(before, after) ?? const [],
+      newlyOpenedModes: LevelUnlockPolicy.newlyOpenedModes(id, before, after),
     );
   }
 

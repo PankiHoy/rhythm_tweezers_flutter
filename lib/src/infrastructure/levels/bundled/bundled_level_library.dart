@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../features/levels/application/level_catalog_repository.dart';
 import '../../../features/levels/application/rhythm_level_repository.dart';
+import '../../../features/levels/domain/game_mode.dart';
 import '../../../features/levels/domain/level_catalog.dart';
 import '../../../features/levels/domain/level_id.dart';
 import '../../../features/levels/domain/rhythm_level.dart';
@@ -131,10 +132,16 @@ final class BundledCatalogManifest {
 
   static UnlockRequirement _unlock(Object? raw, int index) {
     if (raw == null) return const AlwaysUnlocked();
-    if (raw is Map<String, dynamic> && raw.length == 1) {
+    // `{"perfect": "<level id>"}`, optionally with `"mode": "hard"`;
+    // the perfect counts on Normal unless a mode is named.
+    if (raw is Map<String, dynamic> &&
+        raw.keys.every(const {'perfect', 'mode'}.contains)) {
       final perfect = raw['perfect'];
-      if (perfect is String && perfect.isNotEmpty) {
-        return PerfectClearRequirement(LevelId(perfect));
+      final mode = raw['mode'] == null
+          ? GameMode.normal
+          : GameMode.values.asNameMap()[raw['mode']];
+      if (perfect is String && perfect.isNotEmpty && mode != null) {
+        return PerfectClearRequirement(LevelId(perfect), mode: mode);
       }
     }
     throw FormatException('Level $index has an unsupported unlock rule.');

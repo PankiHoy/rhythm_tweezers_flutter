@@ -1,8 +1,9 @@
+import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_catalog.dart';
 import '../../levels/domain/level_id.dart';
 import 'level_result.dart';
 
-/// Best-ever achievements for one level. Values only ever improve.
+/// Best-ever achievements for one level in one mode. Values only improve.
 final class LevelProgress {
   const LevelProgress({
     required this.bestScore,
@@ -44,30 +45,47 @@ final class LevelProgress {
   int get hashCode => Object.hash(bestScore, bestRank, perfectCleared, plays);
 }
 
-/// Immutable progress for every level the player has finished at least once.
+/// Immutable progress for every level and mode the player has finished at
+/// least once. Modes never share results: a Hard clear does not count as a
+/// Normal one.
 final class ProgressSnapshot implements LevelCompletionLookup {
-  ProgressSnapshot(Map<LevelId, LevelProgress> levels)
-    : levels = Map.unmodifiable(levels);
+  ProgressSnapshot(Map<GameMode, Map<LevelId, LevelProgress>> modes)
+    : modes = Map.unmodifiable({
+        for (final MapEntry(:key, :value) in modes.entries)
+          if (value.isNotEmpty)
+            key: Map<LevelId, LevelProgress>.unmodifiable(value),
+      });
 
   static final empty = ProgressSnapshot(const {});
 
-  final Map<LevelId, LevelProgress> levels;
+  final Map<GameMode, Map<LevelId, LevelProgress>> modes;
 
-  LevelProgress? operator [](LevelId id) => levels[id];
+  bool get isEmpty => modes.isEmpty;
 
-  ProgressSnapshot withResult(LevelId id, LevelResult result) {
+  LevelProgress? of(LevelId id, GameMode mode) => modes[mode]?[id];
+
+  ProgressSnapshot withResult(
+    LevelId id,
+    LevelResult result, {
+    required GameMode mode,
+  }) {
+    final levels = modes[mode] ?? const {};
     final previous = levels[id];
     return ProgressSnapshot({
-      ...levels,
-      id: previous == null
-          ? LevelProgress.first(result)
-          : previous.merge(result),
+      ...modes,
+      mode: {
+        ...levels,
+        id: previous == null
+            ? LevelProgress.first(result)
+            : previous.merge(result),
+      },
     });
   }
 
   @override
-  bool hasCleared(LevelId id) => levels[id]?.cleared ?? false;
+  bool hasCleared(LevelId id, GameMode mode) => of(id, mode)?.cleared ?? false;
 
   @override
-  bool hasPerfectClear(LevelId id) => levels[id]?.perfectCleared ?? false;
+  bool hasPerfectClear(LevelId id, GameMode mode) =>
+      of(id, mode)?.perfectCleared ?? false;
 }

@@ -5,9 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/application/gameplay_run.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/domain/mode_rules.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/domain/remember_cover_sequence.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/garden_assets.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/garden_painter.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/pincer_entrance.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/stage_geometry.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/stage/pluck_effect_event.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/stage/stage_scene.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
@@ -165,7 +168,11 @@ void main() {
     final chart = chartWithSections([
       for (var index = 0; index < 24; index++) [0, 0.5, 1, 2, 2.5, 3],
     ]);
-    final run = GameplayRun(chart, random: math.Random(7));
+    final run = GameplayRun(
+      chart,
+      random: math.Random(7),
+      rules: ModeRules.hard,
+    );
     final scene = StageScene()..begin(run);
     final painter = painterFor(scene);
     final modes = run.coverModes.values.toSet();
@@ -210,6 +217,73 @@ void main() {
         painterFor(StageScene(), effect: effect, repaint: frames),
       ),
       isTrue,
+    );
+  });
+
+  testWidgets('the tweezers fly in from above before the response', (
+    tester,
+  ) async {
+    await loadAssets(tester);
+    final chart = chartWithSections([
+      [0, 1, 2],
+    ]);
+    final section = chart.sections.single;
+    final run = GameplayRun(chart, random: math.Random(1));
+    final scene = StageScene()..begin(run);
+    final painter = painterFor(scene);
+    final geometry = StageGeometry(_stageSize);
+
+    /// Opaque, grey pixels over the tweezers' sprite area for the pose at
+    /// [poseBeat], with the scene at [beat].
+    Future<int> pincerPixelsAt(double beat, {required double poseBeat}) async {
+      scene.moveToBeat(beat);
+      final pose = PincerEntrance.poseAt(geometry, section, poseBeat)!;
+      final across = Offset(-pose.direction.dy, pose.direction.dx);
+      var count = 0;
+      await tester.runAsync(() async {
+        final recorder = ui.PictureRecorder();
+        painter.paint(Canvas(recorder), _stageSize);
+        final image = await recorder.endRecording().toImage(
+          _stageSize.width.round(),
+          _stageSize.height.round(),
+        );
+        final bytes = (await image.toByteData())!;
+        for (var along = 0.05; along < 0.95; along += 0.05) {
+          for (var side = -0.25; side <= 0.25; side += 0.05) {
+            final point =
+                pose.jaw +
+                pose.direction * geometry.pincerHeight * along +
+                across * geometry.pincerHeight * side;
+            final x = point.dx.round();
+            final y = point.dy.round();
+            if (x < 0 || y < 0 || x >= image.width || y >= image.height) {
+              continue;
+            }
+            final offset = (y * image.width + x) * 4;
+            final r = bytes.getUint8(offset);
+            final b = bytes.getUint8(offset + 2);
+            final a = bytes.getUint8(offset + 3);
+            if (a > 200 && (r - b).abs() < 30) count++;
+          }
+        }
+        image.dispose();
+      });
+      return count;
+    }
+
+    final midFlight = PincerEntrance.startBeatFor(section) + 1.4;
+    expect(
+      await pincerPixelsAt(midFlight, poseBeat: midFlight),
+      greaterThan(20),
+      reason: 'the grey tweezers are drawn on their flight path',
+    );
+    expect(
+      await pincerPixelsAt(
+        PincerEntrance.startBeatFor(section) - 0.2,
+        poseBeat: midFlight,
+      ),
+      0,
+      reason: 'nothing is drawn there before the flight',
     );
   });
 }

@@ -1,10 +1,11 @@
+import 'game_mode.dart';
 import 'level_id.dart';
 
 /// Read-only view of what the player has achieved, used to evaluate unlocks
 /// without making the level catalog depend on a progress implementation.
 abstract interface class LevelCompletionLookup {
-  bool hasCleared(LevelId id);
-  bool hasPerfectClear(LevelId id);
+  bool hasCleared(LevelId id, GameMode mode);
+  bool hasPerfectClear(LevelId id, GameMode mode);
 }
 
 /// Declarative gate attached to a catalog entry.
@@ -22,20 +23,25 @@ final class AlwaysUnlocked extends UnlockRequirement {
 }
 
 final class PerfectClearRequirement extends UnlockRequirement {
-  const PerfectClearRequirement(this.levelId);
+  const PerfectClearRequirement(this.levelId, {this.mode = GameMode.normal});
 
   final LevelId levelId;
 
+  /// Mode the perfect must be earned in.
+  final GameMode mode;
+
   @override
   bool isSatisfiedBy(LevelCompletionLookup completion) =>
-      completion.hasPerfectClear(levelId);
+      completion.hasPerfectClear(levelId, mode);
 
   @override
   bool operator ==(Object other) =>
-      other is PerfectClearRequirement && other.levelId == levelId;
+      other is PerfectClearRequirement &&
+      other.levelId == levelId &&
+      other.mode == mode;
 
   @override
-  int get hashCode => levelId.hashCode;
+  int get hashCode => Object.hash(levelId, mode);
 }
 
 /// Presentation metadata for one selectable level. The playable chart and

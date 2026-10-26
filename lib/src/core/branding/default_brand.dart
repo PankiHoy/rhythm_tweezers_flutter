@@ -17,15 +17,15 @@ final defaultBrand = AppBrand(
   ),
   judge: const JudgeLines(
     flawless: 'Not a single stray hair. Flawless work!',
-    shortHairsSteady: 'Your plucking kept a steady beat.',
-    shortHairsShaky: 'Your plucks drifted off the beat.',
-    curlyHairsStrong: 'You held every curly hair all the way.',
-    curlyHairsWeak: 'The curly hairs slipped out of your grip.',
-    memoryStrong: 'You plucked from memory without a peek.',
-    memoryWeak: 'You lost track when the leaves covered up.',
-    finaleStrong: 'You kept your cool right to the end.',
-    finaleWeak: 'Your rhythm wobbled toward the end.',
-    overallSolid: 'A tidy job, all things considered.',
+    shortHairsSteady: 'Every pluck landed right on the beat.',
+    shortHairsShaky: 'Some plucks wandered off the beat.',
+    curlyHairsStrong: 'You held every curly hair to the very end.',
+    curlyHairsWeak: 'Those curly hairs slipped out of your grip.',
+    memoryStrong: 'Not even the Mystery Leaves could fool you.',
+    memoryWeak: 'The Mystery Leaves threw you off.',
+    finaleStrong: 'Cool and steady right to the last hair.',
+    finaleWeak: 'Your rhythm wobbled near the end.',
+    overallSolid: 'A tidy trim, all things considered.',
     overallRough: 'Let\'s take it from the top.',
   ),
   menu: MenuCopy(
@@ -48,5 +48,41 @@ final defaultBrand = AppBrand(
     levelLabel: (number) => 'Level $number',
     perfectToUnlock: (title) => 'Get a Perfect on $title',
     unlocked: (title) => '$title unlocked!',
+    normal: 'Normal',
+    hard: 'Hard',
+    normalSummary: 'Every hair in plain sight',
+    hardSummary: 'Stricter timing and Mystery Leaves',
+    hardLocked: 'Get a Perfect on Normal',
+    hardUnlocked: 'Hard mode unlocked!',
+    howToPlay: 'How to play',
+  ),
+  onboarding: OnboardingCopy(
+    skip: 'Skip',
+    next: 'Next',
+    letsGo: 'Let\'s go!',
+    welcomeTitle: 'Welcome to the salon!',
+    welcomeBody:
+        'Our veggie regulars are a hairy bunch. Pluck every stray hair in '
+        'time with the music!',
+    shortTitle: 'Short hairs',
+    shortBody:
+        'Hairs sprout to the beat. When the tweezers come by, tap in the '
+        'same rhythm.',
+    curlyTitle: 'Curly hairs',
+    curlyBody:
+        'A curly hair needs a firm grip: press on its beat and hold until it '
+        'pops out.',
+    normalTitle: 'Normal',
+    normalBody:
+        'Every hair in plain sight. Get a Perfect on a level to open its '
+        'Hard mode.',
+    hardTitle: 'Hard',
+    hardBody: 'The timing gets stricter, and Mystery Leaves start to drop in.',
+    rememberTitle: 'Mystery Leaves',
+    rememberBody:
+        'A hand slips a leaf over the beard. The hairs are still there, so '
+        'pluck them from memory!',
+    readyTitle: 'Shop\'s open!',
+    readyBody: 'Your first customer is already in the chair.',
   ),
 );

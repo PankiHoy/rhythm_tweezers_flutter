@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../../core/ui/widgets/outlined_text.dart';
 import '../../../gameplay/presentation/rendering/garden_assets.dart';
+import '../../../gameplay/presentation/rendering/stage_background_painter.dart';
 import '../../../gameplay/presentation/widgets/stage_art_scope.dart';
 import '../../../gameplay/presentation/widgets/vegetable_portrait.dart';
 
@@ -48,7 +49,9 @@ final class LevelTileArt extends StatelessWidget {
             valueListenable: art,
             builder: (context, loaded, _) => loaded == null
                 ? tint
-                : RawImage(image: loaded.background, fit: BoxFit.cover),
+                : CustomPaint(
+                    painter: StageBackgroundPainter(loaded.background),
+                  ),
           );
     return DecoratedBox(
       decoration: BoxDecoration(

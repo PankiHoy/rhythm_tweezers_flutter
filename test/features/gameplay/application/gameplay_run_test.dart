@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/application/gameplay_run.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/domain/game_session.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/domain/mode_rules.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/domain/remember_cover_sequence.dart';
 
 import '../../../support/chart_fixtures.dart';
@@ -60,7 +61,11 @@ void main() {
     final chart = chartWithSections([
       for (var index = 0; index < 12; index++) [0, 0.5, 1, 2, 2.5, 3],
     ]);
-    final run = GameplayRun(chart, random: math.Random(7));
+    final run = GameplayRun(
+      chart,
+      random: math.Random(7),
+      rules: ModeRules.hard,
+    );
     final covered = [
       for (final MapEntry(:key, :value) in run.coverModes.entries)
         if (value != RememberCoverMode.none) key,
@@ -89,5 +94,56 @@ void main() {
     expect(first.session.perfectCount, 1);
     expect(second.session.perfectCount, 0);
     expect(second.session.runtimeFor(chart.hairs.single).grade, isNull);
+  });
+
+  test('Normal never covers the beard', () {
+    final chart = chartWithSections([
+      for (var index = 0; index < 12; index++) [0, 0.5, 1, 2, 2.5, 3],
+    ]);
+    final run = GameplayRun(chart, random: math.Random(7));
+
+    expect(run.coverModes, isEmpty);
+    final review = run.finish(chart.duration);
+    expect(
+      review.remarks.map((remark) => remark.name),
+      isNot(anyOf(contains('memoryWeak'), contains('memoryStrong'))),
+    );
+  });
+
+  test('Hard judges with tighter windows', () {
+    final chart = chartWithSections([
+      [0],
+      [0],
+    ]);
+    // 40 ms late: perfect on Normal, only near on Hard.
+    final late =
+        chart.timeline.durationAtBeat(chart.hairs.first.targetBeat) +
+        const Duration(milliseconds: 40);
+    // 120 ms late: near on Normal, a miss on Hard.
+    final later =
+        chart.timeline.durationAtBeat(chart.hairs.last.targetBeat) +
+        const Duration(milliseconds: 120);
+
+    final normal = GameplayRun(chart, random: math.Random(1));
+    final hard = GameplayRun(
+      chart,
+      random: math.Random(1),
+      rules: ModeRules.hard,
+    );
+    for (final run in [normal, hard]) {
+      run.session
+        ..registerPress(late)
+        ..registerPress(later)
+        ..finish(chart.duration);
+    }
+
+    expect(
+      normal.session.runtimeFor(chart.hairs.first).grade,
+      TimingGrade.perfect,
+    );
+    expect(normal.session.runtimeFor(chart.hairs.last).grade, TimingGrade.near);
+    expect(hard.session.runtimeFor(chart.hairs.first).grade, TimingGrade.near);
+    expect(hard.session.runtimeFor(chart.hairs.last).grade, TimingGrade.miss);
+    expect(hard.performanceEnd, lessThan(normal.performanceEnd));
   });
 }

@@ -2,14 +2,16 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/application/gameplay_run.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/domain/mode_rules.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/domain/remember_cover_sequence.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/stage/stage_scene.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
 
 import '../../../../support/chart_fixtures.dart';
 
+/// Hard rules, so the Remember covers are part of the scene.
 GameplayRun _run(RhythmChart chart, {int seed = 1}) =>
-    GameplayRun(chart, random: math.Random(seed));
+    GameplayRun(chart, random: math.Random(seed), rules: ModeRules.hard);
 
 void main() {
   test('an empty scene shows nothing and ignores the clock', () {

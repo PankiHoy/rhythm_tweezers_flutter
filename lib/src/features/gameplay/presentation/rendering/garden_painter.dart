@@ -5,13 +5,15 @@ import '../stage/pluck_effect_event.dart';
 import '../stage/stage_scene_view.dart';
 import 'face_renderer.dart';
 import 'garden_assets.dart';
+import 'garden_sprite_regions.dart';
 import 'hair_renderer.dart';
+import 'pincer_entrance.dart';
 import 'remember_cover_renderer.dart';
 import 'stage_geometry.dart';
 import 'tweezers_renderer.dart';
 
-/// Composes the stage from its layers: bodies, hairs, face, remember cover,
-/// and tweezers.
+/// Composes the stage from its layers: bodies, hairs, face, tweezers, and the
+/// remember cover on top, which hides the tweezers as in the reference game.
 ///
 /// It repaints on [repaint] without rebuilding the widget tree, reads the
 /// frame's state from [scene], and keeps its geometry until the canvas is
@@ -87,6 +89,24 @@ final class GardenPainter extends CustomPainter {
     );
     canvas.restore();
 
+    // The tweezers fly in before the response and work under the Remember
+    // leaves, as in the reference game: a covered beard hides them too.
+    if (section != null &&
+        section.hairs.isNotEmpty &&
+        scene.beat >= PincerEntrance.startBeatFor(section) &&
+        scene.beat < section.endBeat) {
+      canvas.save();
+      canvas.translate(currentOffset.dx, 0);
+      _tweezers.draw(
+        canvas,
+        geometry,
+        scene,
+        section,
+        effect: pluckEffectFrame.value,
+      );
+      canvas.restore();
+    }
+
     if (section != null) {
       canvas.save();
       canvas.translate(currentOffset.dx, 0);
@@ -105,22 +125,6 @@ final class GardenPainter extends CustomPainter {
       _face.draw(canvas, geometry, smile: false, reaction: 0, pluckCount: 0);
       canvas.restore();
     }
-
-    if (section != null &&
-        section.hairs.isNotEmpty &&
-        scene.beat >= section.responseStartBeat - 1 &&
-        scene.beat < section.endBeat) {
-      canvas.save();
-      canvas.translate(currentOffset.dx, 0);
-      _tweezers.draw(
-        canvas,
-        geometry,
-        scene,
-        section,
-        effect: pluckEffectFrame.value,
-      );
-      canvas.restore();
-    }
   }
 
   void _drawBody(
@@ -129,17 +133,13 @@ final class GardenPainter extends CustomPainter {
     int skinIndex,
     Offset offset,
   ) {
-    final image = assets.bodies[skinIndex.clamp(0, assets.bodies.length - 1)];
-    final source = Rect.fromLTWH(
-      0,
-      0,
-      image.width.toDouble(),
-      image.height.toDouble(),
-    );
+    final index = skinIndex.clamp(0, assets.bodies.length - 1);
+    final image = assets.bodies[index];
+    final size = Size(image.width.toDouble(), image.height.toDouble());
     canvas.drawImageRect(
       image,
-      source,
-      geometry.bodyRect.shift(offset),
+      Offset.zero & size,
+      geometry.bodyRectFor(size, BodyAtlasLayouts.forBody(index)).shift(offset),
       _spritePaint,
     );
   }

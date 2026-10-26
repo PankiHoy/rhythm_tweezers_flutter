@@ -50,12 +50,16 @@ should eventually be generated and imported in the same package format.
 - New result sounds: a cheer for Superb, a bigger one for Perfect, a plain
   default for OK; revisit the end-of-level melody.
 
-### P3 — game modes
+### P3 — game modes ✅
 
-- Add Normal mode.
-- Add Hard mode.
-- In Hard mode, enable the Remember mechanic with the leaf/cover overlay.
-- Define how mode completion and progression are stored independently.
+- Normal and Hard per level, chosen in a mode picker after tapping a level.
+- Hard: tighter windows (perfect 35 ms, near 100 ms instead of 45/135 ms) and
+  the Remember leaf covers ("Mystery Leaves" to the player). Normal never
+  covers the beard.
+- Hard opens per level after a Perfect on Normal. Catalog unlock rules count
+  Normal unless they name a mode (`{"perfect": "<id>", "mode": "hard"}`).
+- Progress is stored per mode (`progress.modes.v2`); older saves are read as
+  Normal.
 
 ### P4 — importing user levels
 
@@ -72,13 +76,15 @@ should eventually be generated and imported in the same package format.
 - Keep parsing, validation, audio offset, section cues, long-hair timing, and
   completion sounds data-driven.
 
-### P5 — first-launch onboarding
+### P5 — first-launch onboarding ✅
 
-- Add onboarding for new players only.
-- Explain perfect short-hair tapping.
-- Explain holding for long-hair cues.
-- Explain Normal and Hard modes.
-- Explain the Remember mechanic.
+- Shown once to players with no progress, on the way to the level list;
+  skippable, and replayable from "How to play" on the main menu.
+- Illustrated cards only, no practice run: short hairs, curly hairs, Normal,
+  Hard, and Mystery Leaves (the Remember mechanic), each with a live stage
+  preview drawn with the skin's sprites; players learn on the first, easy
+  levels. Pages slide over a fixed backdrop, and "Let's go!" fades into the
+  level list.
 
 ### P6 — level authoring pipeline
 

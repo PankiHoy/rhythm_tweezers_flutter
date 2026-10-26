@@ -15,6 +15,9 @@ import 'package:rhythm_tweezers/src/features/gameplay/presentation/widgets/clear
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/widgets/results_view.dart';
 import 'package:rhythm_tweezers/src/features/level_select/presentation/level_select_screen.dart';
 import 'package:rhythm_tweezers/src/features/level_select/presentation/level_select_view_model.dart';
+import 'package:rhythm_tweezers/src/features/level_select/presentation/widgets/level_tile.dart';
+import 'package:rhythm_tweezers/src/features/level_select/presentation/widgets/mode_picker.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/game_mode.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_catalog.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
@@ -103,14 +106,14 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(844, 390));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final progress = ValueNotifier(ProgressSnapshot.empty);
-    final selected = <LevelId>[];
+    final selected = <(LevelId, GameMode)>[];
 
     await tester.pumpWidget(
       _harness(
         LevelSelectScreen(
           createViewModel: () =>
               LevelSelectViewModel(catalog: _catalog, progress: progress),
-          onSelect: selected.add,
+          onSelect: (id, mode) => selected.add((id, mode)),
           onBack: () {},
         ),
       ),
@@ -127,11 +130,15 @@ void main() {
     expect(selected, isEmpty);
 
     await tester.tap(find.text('Level 1'));
-    expect(selected, [_level1]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Normal'));
+    await tester.pumpAndSettle();
+    expect(selected, [(_level1, GameMode.normal)]);
 
     progress.value = progress.value.withResult(
       _level1,
       LevelResult(score: 100, isPerfect: true),
+      mode: GameMode.normal,
     );
     await tester.pump();
 
@@ -142,7 +149,108 @@ void main() {
       findsOneWidget,
     );
     await tester.tap(find.text('Level 2'));
-    expect(selected, [_level1, _level2]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Normal'));
+    await tester.pumpAndSettle();
+    expect(selected, [(_level1, GameMode.normal), (_level2, GameMode.normal)]);
+  });
+
+  testWidgets('Hard stays locked in the picker until Normal is perfected', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(844, 390));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final progress = ValueNotifier(ProgressSnapshot.empty);
+    final selected = <(LevelId, GameMode)>[];
+    final audio = _RecordingUiAudio();
+
+    await tester.pumpWidget(
+      _harness(
+        audio: audio,
+        LevelSelectScreen(
+          createViewModel: () =>
+              LevelSelectViewModel(catalog: _catalog, progress: progress),
+          onSelect: (id, mode) => selected.add((id, mode)),
+          onBack: () {},
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Level 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get a Perfect on Normal'), findsOneWidget);
+    await tester.tap(find.text('Hard'));
+    await tester.pumpAndSettle();
+    expect(selected, isEmpty);
+    expect(audio.played.last, UiSound.denied);
+
+    // Backing out closes the picker without choosing.
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Hard'), findsNothing);
+
+    progress.value = progress.value.withResult(
+      _level1,
+      LevelResult(score: 100, isPerfect: true),
+      mode: GameMode.normal,
+    );
+    await tester.pump();
+    await tester.tap(find.text('Level 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get a Perfect on Normal'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(ModePicker),
+        matching: find.text('Not played yet'),
+      ),
+      findsOneWidget,
+      reason: 'Hard is open but unplayed; Normal shows its best',
+    );
+    await tester.tap(find.text('Hard'));
+    await tester.pumpAndSettle();
+    expect(selected, [(_level1, GameMode.hard)]);
+    expect(audio.played.last, UiSound.levelStart);
+  });
+
+  testWidgets('a Hard clear shows its badge on the tile', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(844, 390));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final progress = ValueNotifier(
+      ProgressSnapshot.empty.withResult(
+        _level1,
+        LevelResult(score: 85, isPerfect: false),
+        mode: GameMode.hard,
+      ),
+    );
+
+    await tester.pumpWidget(
+      _harness(
+        LevelSelectScreen(
+          createViewModel: () =>
+              LevelSelectViewModel(catalog: _catalog, progress: progress),
+          onSelect: (_, _) {},
+          onBack: () {},
+        ),
+      ),
+    );
+
+    expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
+    expect(
+      find.text('Not played yet'),
+      findsOneWidget,
+      reason: 'the plaque keeps showing Normal',
+    );
+  });
+
+  test('play routes carry the mode only when it is not Normal', () {
+    expect(AppRoutes.play(_level1), '/play/bundled%3Alevel-1');
+    expect(
+      AppRoutes.play(_level1, mode: GameMode.hard),
+      '/play/bundled%3Alevel-1?mode=hard',
+    );
+    expect(GameMode.parse('hard'), GameMode.hard);
+    expect(GameMode.parse('nonsense'), GameMode.normal);
+    expect(GameMode.parse(null), GameMode.normal);
   });
 
   testWidgets('buttons sound on press, before the finger lifts', (
@@ -172,6 +280,48 @@ void main() {
     expect(audio.played, [UiSound.tap], reason: 'one sound per tap');
   });
 
+  testWidgets('the level row scrolls under the notch but rests clear of it', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(844, 390));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    const notch = 47.0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildRhythmTheme(),
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(844, 390),
+            padding: EdgeInsets.only(left: notch, right: notch, bottom: 21),
+          ),
+          child: BrandScope(
+            brand: defaultBrand,
+            child: UiAudioScope(
+              audio: const SilentUiAudio(),
+              child: LevelSelectScreen(
+                createViewModel: () => LevelSelectViewModel(
+                  catalog: _catalog,
+                  progress: ValueNotifier(ProgressSnapshot.empty),
+                ),
+                onSelect: (_, _) {},
+                onBack: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final viewport = tester.getRect(find.byType(SingleChildScrollView));
+    expect(viewport.left, 0, reason: 'the row reaches the screen edge');
+    expect(viewport.right, 844);
+    final firstTile = tester.getRect(find.byType(LevelTile).first);
+    expect(firstTile.left, greaterThanOrEqualTo(notch));
+    final back = tester.getRect(find.byType(ChunkyButton).first);
+    expect(back.left, greaterThanOrEqualTo(notch), reason: 'header stays safe');
+  });
+
   testWidgets('menu music is requested once, not on every rotation', (
     tester,
   ) async {
@@ -186,7 +336,7 @@ void main() {
             catalog: _catalog,
             progress: ValueNotifier(ProgressSnapshot.empty),
           ),
-          onSelect: (_) {},
+          onSelect: (_, _) {},
           onBack: () {},
         ),
       ),
@@ -240,6 +390,31 @@ void main() {
     expect(retries, 1);
   });
 
+  testWidgets('results announce a newly opened Hard mode', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(844, 390));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final review = _perfectReview();
+
+    await tester.pumpWidget(
+      _harness(
+        ResultsView(
+          review: review,
+          recorded: RecordedResult(
+            result: review.result,
+            isNewBest: false,
+            newlyUnlocked: const [],
+            newlyOpenedModes: const [GameMode.hard],
+          ),
+          onRetry: () {},
+          onExit: () {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hard mode unlocked!'), findsOneWidget);
+  });
+
   testWidgets('an unskipped reveal ticks once per remark, then the rank', (
     tester,
   ) async {
@@ -289,10 +464,12 @@ void main() {
       startup: AppStartup(warmUp: () async {}, delay: (_) async {}),
       createLevelSelectViewModel: () =>
           LevelSelectViewModel(catalog: _catalog, progress: progress),
-      createGameplayViewModel: (_) => throw StateError('must not open'),
+      createGameplayViewModel: (_, _) => throw StateError('must not open'),
       stageSprites: placeholderSkin.stage,
-      isLevelPlayable: (id) =>
+      isLevelPlayable: (id, _) =>
           _catalog.entryFor(id)?.isUnlocked(progress.value) ?? false,
+      shouldOnboard: () => false,
+      onOnboardingFinished: () {},
       initialLocation: AppRoutes.play(_level2),
     );
 

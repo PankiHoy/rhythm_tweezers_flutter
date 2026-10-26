@@ -162,11 +162,11 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
   }) => _restartAt(Duration.zero, lead: lead, countIn: countIn);
 
   @override
-  Future<void> pauseSong() async {
+  Future<void> pauseSong({Duration fadeOut = Duration.zero}) async {
     if (!_prepared) return;
     _runGeneration++;
     _pausedPosition = position;
-    await _stopRun(resetPosition: false);
+    await _stopRun(resetPosition: false, songFadeOut: fadeOut);
   }
 
   @override
@@ -176,9 +176,9 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
   }) => _restartAt(_pausedPosition, lead: lead, countIn: countIn);
 
   @override
-  Future<void> stopSong() async {
+  Future<void> stopSong({Duration fadeOut = Duration.zero}) async {
     _runGeneration++;
-    await _stopRun(resetPosition: true);
+    await _stopRun(resetPosition: true, songFadeOut: fadeOut);
   }
 
   Future<void> _restartAt(
@@ -341,9 +341,11 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
       );
   }
 
+  /// Input sounds belong to the tap, not to the run: they stop themselves
+  /// after one tick, and a pause or resume right after the tap never cuts
+  /// them off.
   void _playReactive(AudioSource source, {required double volume}) {
     final handle = _mixer.play(source, volume: volume);
-    _automaticHandles.add(handle);
     _mixer.stopScheduled(handle, _mixer.getEngineTime() + _oneShotDuration);
   }
 
@@ -353,14 +355,29 @@ final class SoLoudRhythmAudioEngine implements RhythmAudioEngine {
         songPosition;
   }
 
-  Future<void> _stopRun({required bool resetPosition}) async {
+  /// Stops everything the run scheduled. The song alone may fade out over
+  /// [songFadeOut]; it stops itself once silent.
+  Future<void> _stopRun({
+    required bool resetPosition,
+    Duration songFadeOut = Duration.zero,
+  }) async {
     _scheduleTimer?.cancel();
     _scheduleTimer = null;
-    final handles = <SoundHandle>{..._automaticHandles, ?_songHandle};
+    final song = _songHandle;
+    final handles = <SoundHandle>{..._automaticHandles};
     _songHandle = null;
     _longPullHandle = null;
     _longReleaseHandle = null;
     _automaticHandles.clear();
+    if (song != null) {
+      if (songFadeOut > Duration.zero && _mixer.getIsValidVoiceHandle(song)) {
+        _mixer
+          ..fadeVolume(song, 0, songFadeOut)
+          ..scheduleStop(song, songFadeOut);
+      } else {
+        handles.add(song);
+      }
+    }
     await Future.wait(handles.map(_mixer.stop));
     if (resetPosition) _pausedPosition = Duration.zero;
   }

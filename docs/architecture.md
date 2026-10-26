@@ -14,8 +14,10 @@ presentation -> application -> domain
 ```
 
 - `app` owns the root widget and `go_router` route table
-  (`/` splash → `/menu` → `/levels` → `/play/:levelId`). A route redirect keeps
-  locked levels from opening through a deep link. Screens take navigation
+  (`/` splash → `/menu` → `/onboarding` → `/levels` →
+  `/play/:levelId?mode=hard`). The level list alone lets its tile row
+  scroll under the safe-area insets. A route redirect keeps locked levels and modes
+  from opening through a deep link. Screens take navigation
   callbacks and never import the router.
 - `bootstrap` is the composition root. It is the only place where production
   adapters are selected and injected.
@@ -57,6 +59,37 @@ Unlock rules are declarative (`UnlockRequirement`) and are evaluated against
 a `LevelCompletionLookup`, so the catalog never depends on how progress is
 stored. The route guard and the level list ask the same `LevelUnlockPolicy`,
 which also carries the playtest "unlock all" switch.
+
+## Game modes
+
+`GameMode` (levels domain) names a difficulty; `ModeRules` (gameplay domain)
+says what it changes: the `TimingWindows` handed to `GameSession` and whether
+`GameplayRun` builds Remember covers. The view model receives the mode with
+the level and keeps it for retries; `LevelOutro` records the result under it.
+`ProgressSnapshot` keeps one map of best results per mode, and
+`LevelCompletionLookup` answers per mode, so a Hard clear never satisfies a
+Normal rule. `LevelUnlockPolicy.modeRequirement` expresses "Hard after a
+Normal Perfect" as an ordinary `PerfectClearRequirement`, which the route
+guard, the mode picker, and the unlock banner all evaluate.
+
+## Onboarding
+
+`OnboardingScreen` pages through `OnboardingStep` cards over a fixed sky:
+only the card content slides, so no step change goes through black. On the
+way to the level list it fades into that list's backdrop, and the router
+shows the list without a transition of its own (`_ArrivesInPlace`), so the
+replaced route never flashes the screen beneath. Cards draw
+`StagePreview`: the real `GardenStage` at screen size, scaled into a sticker
+frame, over a one-section chart it plays itself, with authored Remember
+covers for the Hard and Mystery Leaves cards. Preview hairs stay within
+beats 0–3 of the pattern, where the beard has a distinct spot for each.
+`OnboardingStore` loads the completion flag behind the splash so the menu
+can route synchronously.
+
+Audio stops never click: the pause menu and the end of a run fade the song
+out (`pauseSong`/`stopSong` take a fade), while position freezes at the call
+so a resume picks up from there. Input sounds belong to the tap rather than
+the run, so a pause right after a pluck does not cut its sound.
 
 ## Shared stage art
 
@@ -116,6 +149,20 @@ One level screen is assembled from small parts with one job each:
 The view model holds no rules and draws nothing. A retry replaces the run and
 the scene's per-run state as whole objects, so no field of an earlier attempt
 can survive by being forgotten in a reset method.
+
+Stage proportions come from the reference game, measured on its 16:9
+frames, and live in `StageGeometry`: the onion is 0.90 of the screen height
+with its top at the edge, everything else is sized from the body's sprite
+scale (hairs and tweezers at about the atlas size, leaves 1.063 times it),
+and hair roots lie on a measured ellipse arc, pointing away from its centre.
+`PincerEntrance` flies the tweezers in over the two beats before a
+response on a measured quadratic curve that ends on the first hair's tip and
+angle, so the beard travel carries straight on; `CurlyHairShape` keeps the
+curly hair's original look as shares of the hair length.
+Wider screens keep the height-bound stage and show more background, which
+`StageBackgroundPainter` fills by continuing its pattern. Per-sprite tables
+(`BodyAtlasLayouts`, `BackgroundAtlasLayout`) sit with the atlas regions so a
+replacement skin brings its own.
 
 The renderer is split the same way. `GardenPainter` only composes layers;
 `HairRenderer`, `TweezersRenderer`, `FaceRenderer`, and

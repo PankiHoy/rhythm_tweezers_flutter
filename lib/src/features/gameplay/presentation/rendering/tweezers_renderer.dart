@@ -1,10 +1,10 @@
-import 'dart:math' as math;
 import 'dart:ui';
 
 import '../../../levels/domain/rhythm_chart.dart';
 import '../stage/pluck_effect_event.dart';
 import '../stage/stage_scene_view.dart';
 import 'garden_sprite_regions.dart';
+import 'pincer_entrance.dart';
 import 'sprite_drawing.dart';
 import 'stage_geometry.dart';
 
@@ -12,8 +12,6 @@ import 'stage_geometry.dart';
 /// pluck.
 final class TweezersRenderer {
   const TweezersRenderer(this._atlas, this._paint);
-
-  static const _maxHeight = 105.0;
 
   final Image _atlas;
   final Paint _paint;
@@ -26,10 +24,10 @@ final class TweezersRenderer {
     RhythmSection section, {
     required PluckEffectEvent? effect,
   }) {
-    final placement = geometry.placementAt(
-      section.visualProgressAtBeat(scene.pincerBeat),
-    );
-    final height = math.min(_maxHeight, geometry.size.height * 0.24);
+    final pose =
+        PincerEntrance.poseAt(geometry, section, scene.pincerBeat) ??
+        travelPose(geometry, section, scene);
+    final height = geometry.pincerHeight;
     if (effect != null && effect.cue.sectionIndex == section.index) {
       _drawPluckEffect(canvas, geometry, section, effect, pincerHeight: height);
     }
@@ -40,13 +38,29 @@ final class TweezersRenderer {
           ? HairAtlasRegions.closedPincer
           : HairAtlasRegions.openPincer,
       _paint,
-      anchor:
+      anchor: pose.jaw,
+      direction: pose.direction,
+      height: height,
+    );
+  }
+
+  /// Along the beard once the response has begun: the tips at the tip of the
+  /// hair the tweezers have reached, pulled out with a curly hair.
+  static PincerPose travelPose(
+    StageGeometry geometry,
+    RhythmSection section,
+    StageSceneView scene,
+  ) {
+    final placement = geometry.placementAt(
+      section.visualProgressAtBeat(scene.pincerBeat),
+    );
+    return PincerPose(
+      jaw:
           placement.tip +
           placement.direction *
               geometry.longHairPullDistance *
               scene.longPullProgress,
       direction: placement.direction,
-      height: height,
     );
   }
 

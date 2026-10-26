@@ -1,16 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import '../../../core/audio/ui_audio.dart';
 import '../../../core/skin/game_skin.dart';
 import '../../../core/ui/transitions/wipe_transition.dart';
+import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_id.dart';
-import 'gameplay_state.dart';
 import 'gameplay_view_model.dart';
 import 'widgets/gameplay_overlay.dart';
-import 'widgets/garden_stage.dart';
+import 'widgets/playable_stage.dart';
 
 final class GameplayScreen extends StatefulWidget {
   const GameplayScreen({
@@ -19,9 +18,11 @@ final class GameplayScreen extends StatefulWidget {
     required this.createViewModel,
     required this.sprites,
     required this.onExit,
+    this.mode = GameMode.normal,
   });
 
   final LevelId levelId;
+  final GameMode mode;
   final GameplayViewModelFactory createViewModel;
   final StageSpriteSet sprites;
 
@@ -33,11 +34,11 @@ final class GameplayScreen extends StatefulWidget {
 }
 
 class _GameplayScreenState extends State<GameplayScreen>
-    with TickerProviderStateMixin, WidgetsBindingObserver {
+    with SingleTickerProviderStateMixin {
   late final GameplayViewModel _viewModel = widget.createViewModel(
     widget.levelId,
+    widget.mode,
   );
-  late final Ticker _ticker = createTicker((_) => _viewModel.onFrame());
   // Same timing as the iris that brought the player into the level.
   late final AnimationController _wipe = AnimationController(
     vsync: this,
@@ -45,15 +46,7 @@ class _GameplayScreenState extends State<GameplayScreen>
   );
   WipeShape? _wipeShape;
   var _started = false;
-  int? _activePointer;
   late final UiAudio _uiAudio = UiAudioScope.of(context);
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _viewModel.uiState.addListener(_syncTicker);
-  }
 
   @override
   void didChangeDependencies() {
@@ -96,38 +89,12 @@ class _GameplayScreenState extends State<GameplayScreen>
     setState(() => _wipeShape = null);
   }
 
-  void _syncTicker() {
-    final shouldTick = _viewModel.phase == GameplayPhase.playing;
-    if (shouldTick && !_ticker.isActive) {
-      _ticker.start();
-    } else if (!shouldTick && _ticker.isActive) {
-      _ticker.stop();
-    }
-  }
-
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _viewModel.uiState.removeListener(_syncTicker);
-    _ticker.dispose();
     _wipe.dispose();
     _viewModel.dispose();
     _uiAudio.resumeMenuMusic();
     super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    switch (state) {
-      case AppLifecycleState.inactive:
-      case AppLifecycleState.hidden:
-      case AppLifecycleState.paused:
-      case AppLifecycleState.detached:
-        _activePointer = null;
-        unawaited(_viewModel.pause());
-      case AppLifecycleState.resumed:
-        break;
-    }
   }
 
   @override
@@ -137,29 +104,7 @@ class _GameplayScreenState extends State<GameplayScreen>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Listener(
-            behavior: HitTestBehavior.opaque,
-            onPointerDown: (event) {
-              if (_activePointer != null) return;
-              _activePointer = event.pointer;
-              _viewModel.press();
-            },
-            onPointerUp: (event) {
-              if (_activePointer != event.pointer) return;
-              _activePointer = null;
-              _viewModel.release();
-            },
-            onPointerCancel: (event) {
-              if (_activePointer != event.pointer) return;
-              _activePointer = null;
-              _viewModel.release();
-            },
-            child: GardenStage(
-              scene: _viewModel.stage,
-              repaint: _viewModel.frameRepaint,
-              sprites: widget.sprites,
-            ),
-          ),
+          PlayableStage(viewModel: _viewModel, sprites: widget.sprites),
           GameplayOverlay(
             viewModel: _viewModel,
             onReplay: () => unawaited(_replay()),

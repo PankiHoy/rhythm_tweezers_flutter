@@ -5,6 +5,7 @@ import 'package:rhythm_tweezers/src/features/gameplay/application/gameplay_clock
 import 'package:rhythm_tweezers/src/features/gameplay/application/ports/rhythm_audio_engine.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/domain/count_in_plan.dart';
 import 'package:rhythm_tweezers/src/features/levels/application/rhythm_level_repository.dart';
+import 'package:rhythm_tweezers/src/features/levels/domain/game_mode.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/level_id.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_level.dart';
@@ -76,17 +77,17 @@ final class ManualClock implements MonotonicClock {
 }
 
 final class FakeResultRecorder implements LevelResultRecorder {
-  final calls = <(LevelId, LevelResult)>[];
+  final calls = <(LevelId, GameMode, LevelResult)>[];
   RecordedResult? lastResult;
   Object? error;
 
   @override
-  RecordedResult record(LevelId id, LevelResult result) {
+  RecordedResult record(LevelId id, GameMode mode, LevelResult result) {
     if (error case final error?) {
       // ignore: only_throw_errors
       throw error;
     }
-    calls.add((id, result));
+    calls.add((id, mode, result));
     return lastResult = RecordedResult(
       result: result,
       isNewBest: true,
@@ -127,6 +128,9 @@ final class FakeRhythmAudioEngine implements RhythmAudioEngine {
   final longPullReleases = <Duration>[];
   Duration? lastLead;
   CountInPlan? lastCountIn;
+  Duration lastPauseFade = Duration.zero;
+  Duration lastStopFade = Duration.zero;
+
   Object? prepareError;
   bool disposed = false;
 
@@ -172,8 +176,9 @@ final class FakeRhythmAudioEngine implements RhythmAudioEngine {
   }
 
   @override
-  Future<void> pauseSong() async {
+  Future<void> pauseSong({Duration fadeOut = Duration.zero}) async {
     pauseCount++;
+    lastPauseFade = fadeOut;
   }
 
   @override
@@ -188,8 +193,9 @@ final class FakeRhythmAudioEngine implements RhythmAudioEngine {
   }
 
   @override
-  Future<void> stopSong() async {
+  Future<void> stopSong({Duration fadeOut = Duration.zero}) async {
     stopCount++;
+    lastStopFade = fadeOut;
     position = Duration.zero;
   }
 

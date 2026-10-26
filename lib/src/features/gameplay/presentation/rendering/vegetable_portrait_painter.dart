@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 
 import 'face_renderer.dart';
 import 'garden_assets.dart';
+import 'garden_sprite_regions.dart';
 import 'stage_geometry.dart';
 
 /// Authored faces a portrait can wear, all taken from the stage's atlas.
@@ -87,9 +88,13 @@ final class VegetablePortraitPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final body = _stage.bodyRect;
+    final index = vegetable % art.bodies.length;
+    final image = art.bodies[index];
+    final imageSize = Size(image.width.toDouble(), image.height.toDouble());
+    // The face is laid out on the onion; the body drawn under it keeps its
+    // own proportions, and the portrait frames that body.
+    final body = _stage.bodyRectFor(imageSize, BodyAtlasLayouts.forBody(index));
     final scale = math.min(size.width / body.width, size.height / body.height);
-    final image = art.bodies[vegetable % art.bodies.length];
     final surprised = expression == PortraitExpression.surprised;
     canvas
       ..save()
@@ -107,12 +112,7 @@ final class VegetablePortraitPainter extends CustomPainter {
           topRight: Radius.elliptical(body.width / 2, body.height * 0.3),
         ),
       )
-      ..drawImageRect(
-        image,
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-        body,
-        _bodyPaint,
-      );
+      ..drawImageRect(image, Offset.zero & imageSize, body, _bodyPaint);
     _face.draw(
       canvas,
       _stage,

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../../../core/diagnostics/app_logger.dart';
+import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_catalog.dart';
 import '../../levels/domain/level_id.dart';
 import '../../levels/domain/rhythm_chart.dart';
@@ -18,11 +19,15 @@ import '../application/ports/rhythm_audio_engine.dart';
 import '../application/song_end_signal.dart';
 import '../domain/count_in_plan.dart';
 import '../domain/game_session.dart';
+import '../domain/mode_rules.dart';
 import '../domain/performance_review.dart';
 import 'gameplay_state.dart';
 import 'stage/stage_scene.dart';
 
-typedef GameplayViewModelFactory = GameplayViewModel Function(LevelId levelId);
+typedef GameplayViewModelFactory = GameplayViewModel Function(
+  LevelId levelId,
+  GameMode mode,
+);
 
 /// Drives one level screen through its phases: loading, count-in, play,
 /// pause, celebration, and results.
@@ -38,13 +43,18 @@ final class GameplayViewModel {
     required this._outro,
     required this._logger,
     this.level,
+    this.mode = GameMode.normal,
     math.Random? random,
     GameplayClock? clock,
-  }) : _random = random ?? math.Random(),
+  }) : _rules = ModeRules.of(mode),
+       _random = random ?? math.Random(),
        _clock = clock ?? GameplayClock();
 
   /// Scheduling headroom so READY is always placed in the audio clock's future.
   static const countInMargin = Duration(milliseconds: 120);
+
+  /// The pause menu fades the music out quickly instead of clicking it off.
+  static const pauseFadeOut = Duration(milliseconds: 60);
 
   static const _titleCardHold = Duration(milliseconds: 750);
   static const _revealHold = Duration(milliseconds: 500);
@@ -53,6 +63,10 @@ final class GameplayViewModel {
 
   /// Catalog metadata for the title card; null for ad-hoc levels.
   final LevelEntry? level;
+
+  /// Difficulty of every run on this screen, retries included.
+  final GameMode mode;
+  final ModeRules _rules;
   final GameplayLevelPreparer _preparer;
   final RhythmAudioEngine _audio;
   final LevelOutro _outro;
@@ -199,7 +213,7 @@ final class GameplayViewModel {
   void _beginRun() {
     final chart = _chart;
     if (chart == null) return;
-    final run = _run = GameplayRun(chart, random: _random);
+    final run = _run = GameplayRun(chart, random: _random, rules: _rules);
     _clock.reset();
     _songHasStarted = false;
     _songEnd = SongEndSignal();
@@ -245,7 +259,7 @@ final class GameplayViewModel {
     }
 
     if (!_songHasStarted) return;
-    await _audio.pauseSong();
+    await _audio.pauseSong(fadeOut: pauseFadeOut);
     if (token != _runToken || phase != GameplayPhase.paused) return;
 
     final position = _audio.position;

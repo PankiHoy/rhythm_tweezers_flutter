@@ -35,6 +35,8 @@ final class RhythmPalette extends ThemeExtension<RhythmPalette> {
     required this.stripeDark,
     required this.ribbon,
     required this.ribbonShade,
+    required this.modeNormal,
+    required this.modeHard,
   });
 
   static const standard = RhythmPalette(
@@ -66,6 +68,8 @@ final class RhythmPalette extends ThemeExtension<RhythmPalette> {
     stripeDark: Color(0xFFFFD956),
     ribbon: Color(0xFFFF5C8A),
     ribbonShade: Color(0xFFC73B66),
+    modeNormal: Color(0xFFC6F0D6),
+    modeHard: Color(0xFFFFC2D1),
   );
 
   final Color ink;
@@ -100,6 +104,10 @@ final class RhythmPalette extends ThemeExtension<RhythmPalette> {
   final Color stripeDark;
   final Color ribbon;
   final Color ribbonShade;
+
+  // Mode picker cards and badges.
+  final Color modeNormal;
+  final Color modeHard;
 
   Color levelTint(int number) => levelTints[(number - 1) % levelTints.length];
 

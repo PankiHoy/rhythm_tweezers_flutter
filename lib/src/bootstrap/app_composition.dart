@@ -13,8 +13,10 @@ import '../features/gameplay/presentation/rendering/garden_assets.dart';
 import '../features/level_select/presentation/level_select_view_model.dart';
 import '../features/levels/application/level_library.dart';
 import '../features/levels/application/rhythm_level_repository.dart';
+import '../features/levels/domain/game_mode.dart';
 import '../features/levels/domain/level_id.dart';
 import '../features/levels/domain/level_unlock_policy.dart';
+import '../features/onboarding/application/onboarding_store.dart';
 import '../features/progress/application/level_progress_store.dart';
 import '../features/settings/application/gameplay_settings_repository.dart';
 import '../features/startup/application/app_startup.dart';
@@ -23,6 +25,7 @@ import '../infrastructure/audio/soloud_rhythm_audio_engine.dart';
 import '../infrastructure/audio/soloud_ui_audio.dart';
 import '../infrastructure/diagnostics/developer_app_logger.dart';
 import '../infrastructure/levels/bundled/bundled_level_library.dart';
+import '../infrastructure/onboarding/shared_preferences_onboarding_repository.dart';
 import '../infrastructure/progress/shared_preferences_level_progress_repository.dart';
 import '../infrastructure/settings/shared_preferences_gameplay_settings_repository.dart';
 import '../infrastructure/skins/placeholder_skin.dart';
@@ -36,6 +39,7 @@ final class AppComposition {
     required this.skin,
     required this.levelLibrary,
     required this.progress,
+    required this.onboarding,
     required this.uiAudio,
     required this._mixerHost,
     required this._levelRepository,
@@ -61,6 +65,10 @@ final class AppComposition {
         library: levelLibrary,
         logger: logger,
       ),
+      onboarding: OnboardingStore(
+        repository: SharedPreferencesOnboardingRepository(preferences),
+        logger: logger,
+      ),
       levelRepository: bundledLevels,
       settingsRepository: SharedPreferencesGameplaySettingsRepository(
         preferences,
@@ -73,6 +81,7 @@ final class AppComposition {
   final GameSkin skin;
   final LevelLibrary levelLibrary;
   final LevelProgressStore progress;
+  final OnboardingStore onboarding;
   final UiAudio uiAudio;
   final SoLoudMixerHost _mixerHost;
 
@@ -86,6 +95,7 @@ final class AppComposition {
       await Future.wait([
         levelLibrary.load(),
         progress.load(),
+        onboarding.load(),
         uiAudio.preload(),
         _loadStageArt(),
       ]);
@@ -105,14 +115,20 @@ final class AppComposition {
     }
   }
 
-  /// Playtest build: every available level is open. Set `unlockAll` to
-  /// false to enforce the catalog's unlock rules again.
+  /// Playtest build: every available level and mode is open. Set
+  /// `unlockAll` to false to enforce the unlock rules again.
   static const unlockPolicy = LevelUnlockPolicy(unlockAll: true);
 
-  bool isLevelPlayable(LevelId id) {
+  bool isLevelPlayable(LevelId id, GameMode mode) {
     final entry = levelLibrary.catalog?.entryFor(id);
-    return entry != null && unlockPolicy.isOpen(entry, progress.progress.value);
+    return entry != null &&
+        unlockPolicy.isModeOpen(entry, mode, progress.progress.value);
   }
+
+  /// Only brand-new players are sent through the onboarding automatically;
+  /// anyone with progress already knows the game.
+  bool shouldOnboard() =>
+      !onboarding.isCompleted && progress.progress.value.isEmpty;
 
   LevelSelectViewModel createLevelSelectViewModel() => LevelSelectViewModel(
     catalog: levelLibrary.catalog!,
@@ -120,11 +136,12 @@ final class AppComposition {
     unlockPolicy: unlockPolicy,
   );
 
-  GameplayViewModel createGameplayViewModel(LevelId levelId) {
+  GameplayViewModel createGameplayViewModel(LevelId levelId, GameMode mode) {
     final audio = SoLoudRhythmAudioEngine(_mixerHost, skin.sounds);
     return GameplayViewModel(
       levelId: levelId,
       level: levelLibrary.catalog?.entryFor(levelId),
+      mode: mode,
       preparer: GameplayLevelPreparer(
         levelRepository: _levelRepository,
         audio: audio,
@@ -134,6 +151,7 @@ final class AppComposition {
       audio: audio,
       outro: LevelOutro(
         levelId: levelId,
+        mode: mode,
         audio: audio,
         resultRecorder: progress,
         logger: logger,
