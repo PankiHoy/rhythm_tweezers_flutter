@@ -4,8 +4,9 @@ import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../../core/ui/widgets/outlined_text.dart';
 import '../../../../core/ui/widgets/scenery.dart';
+import '../../../../core/ui/widgets/screen_frame.dart';
 import '../../../levels/domain/game_mode.dart';
-import '../../../levels/presentation/mode_presentation.dart';
+import '../../../levels/presentation/mode_badges.dart';
 import '../rendering/vegetable_portrait_painter.dart';
 import 'vegetable_portrait.dart';
 
@@ -37,15 +38,16 @@ final class LevelTitleCard extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         const SkyBackdrop(),
-        SafeArea(
-          minimum: const EdgeInsets.fromLTRB(40, 28, 40, 28),
+        ScreenFrame(
           child: Stack(
             children: [
               Align(
                 alignment: Alignment.topLeft,
+                // Tilted about its top-right corner, the rest dips below it,
+                // so the whole title stays inside the frame.
                 child: Transform.rotate(
                   angle: -0.04,
-                  alignment: Alignment.topLeft,
+                  alignment: Alignment.topRight,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +63,7 @@ final class LevelTitleCard extends StatelessWidget {
                       ),
                       if (mode != GameMode.normal) ...[
                         const SizedBox(height: 12),
-                        _ModeSticker(mode: mode),
+                        ModeTag(mode: mode),
                       ],
                     ],
                   ),
@@ -90,38 +92,6 @@ final class LevelTitleCard extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-final class _ModeSticker extends StatelessWidget {
-  const _ModeSticker({required this.mode});
-
-  final GameMode mode;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = RhythmPalette.of(context);
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        color: mode.tint(palette),
-        shape: StadiumBorder(side: BorderSide(color: palette.ink, width: 3)),
-        shadows: [BoxShadow(color: palette.ink, offset: const Offset(0, 4))],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(mode.icon, size: 26, color: palette.ink),
-            const SizedBox(width: 6),
-            Text(
-              mode.label(AppBrand.of(context).menu),
-              style: RhythmType.display(26, color: palette.ink),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

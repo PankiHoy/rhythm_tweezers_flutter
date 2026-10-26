@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/audio/ui_audio.dart';
 import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
+import '../../../../core/ui/widgets/screen_frame.dart';
 import '../../../levels/domain/game_mode.dart';
 import '../../../levels/presentation/level_names.dart';
 import '../../../progress/application/level_progress_store.dart';
@@ -149,8 +150,7 @@ class _ResultsViewState extends State<ResultsView>
       onTap: _skip,
       child: ColoredBox(
         color: palette.results,
-        child: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(36, 24, 36, 20),
+        child: ScreenFrame(
           child: Stack(
             children: [
               Align(

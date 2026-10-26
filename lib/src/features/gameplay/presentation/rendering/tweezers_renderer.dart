@@ -38,7 +38,10 @@ final class TweezersRenderer {
           ? HairAtlasRegions.closedPincer
           : HairAtlasRegions.openPincer,
       _paint,
-      anchor: pose.jaw,
+      // A tap jabs the tips in towards the vegetable.
+      anchor:
+          pose.jaw -
+          pose.direction * geometry.pincerLungeDistance * scene.pincerLunge,
       direction: pose.direction,
       height: height,
     );

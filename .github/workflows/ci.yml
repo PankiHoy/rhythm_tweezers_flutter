@@ -24,6 +24,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Versions follow docs/versioning.md
+        run: python3 tool/release/release.py check
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test --coverage
@@ -38,3 +40,18 @@ jobs:
               if (coverage < 75) exit 1
             }
           ' coverage/lcov.info
+
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: tool/setup.sh
+      - name: Sound synthesizer tests and asset check
+        run: tool/.venv/bin/python -m unittest discover -s tool/sfx/tests -v
+      - name: Release tool tests
+        run: tool/.venv/bin/python -m unittest discover -s tool/release/tests -v

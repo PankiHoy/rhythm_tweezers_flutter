@@ -55,6 +55,17 @@ const placeholderSkin = GameSkin(
     rankOk: 'assets/sfx/ui/rank_ok.flac',
     rankSuperb: 'assets/sfx/ui/rank_superb.flac',
     rankPerfect: 'assets/sfx/ui/rank_perfect.flac',
+    levelPick: 'assets/sfx/ui/level_pick.flac',
+    steps: [
+      'assets/sfx/ui/step_1.flac',
+      'assets/sfx/ui/step_2.flac',
+      'assets/sfx/ui/step_3.flac',
+      'assets/sfx/ui/step_4.flac',
+      'assets/sfx/ui/step_5.flac',
+      'assets/sfx/ui/step_6.flac',
+      'assets/sfx/ui/step_7.flac',
+      'assets/sfx/ui/step_8.flac',
+    ],
     menuMusic: 'assets/sfx/music/menu_loop.flac',
   ),
 );

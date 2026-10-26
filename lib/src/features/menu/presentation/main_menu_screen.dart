@@ -7,6 +7,7 @@ import '../../../core/branding/app_brand.dart';
 import '../../../core/ui/theme/rhythm_theme.dart';
 import '../../../core/ui/widgets/chunky_button.dart';
 import '../../../core/ui/widgets/scenery.dart';
+import '../../../core/ui/widgets/screen_frame.dart';
 import '../../../core/ui/widgets/title_lockup.dart';
 import '../../gameplay/presentation/rendering/vegetable_portrait_painter.dart';
 import '../../gameplay/presentation/widgets/vegetable_portrait.dart';
@@ -96,8 +97,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                   ),
                 ),
               const GardenHill.front(),
-              SafeArea(
-                minimum: const EdgeInsets.fromLTRB(36, 18, 36, 10),
+              ScreenFrame(
                 child: Stack(
                   children: [
                     Align(
@@ -137,14 +137,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                       alignment: Alignment.topRight,
                       child: FadeTransition(
                         opacity: _entrance,
-                        child: ChunkyButton(
+                        child: ChunkyButton.compact(
                           label: brand.menu.howToPlay,
                           icon: Icons.school_rounded,
-                          fontSize: 17,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 9,
-                          ),
                           onPressed: widget.onHowToPlay,
                         ),
                       ),

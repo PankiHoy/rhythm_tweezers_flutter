@@ -21,7 +21,22 @@ final class ChunkyButton extends StatefulWidget {
     this.fontSize = 22,
     this.padding = const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
     this.sound = UiSound.tap,
+    this.soundStep,
   }) : circular = false;
+
+  /// Smaller pill for secondary controls in a screen corner (How to play,
+  /// Skip), one size everywhere.
+  const ChunkyButton.compact({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.sound = UiSound.tap,
+  }) : tone = ChunkyButtonTone.plain,
+       soundStep = null,
+       fontSize = 17,
+       padding = const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+       circular = false;
 
   /// Circular icon-only variant; [label] is used for semantics.
   const ChunkyButton.icon({
@@ -32,7 +47,8 @@ final class ChunkyButton extends StatefulWidget {
     this.tone = ChunkyButtonTone.plain,
     this.fontSize = 26,
     this.sound = UiSound.tap,
-  }) : padding = const EdgeInsets.all(12),
+  }) : soundStep = null,
+       padding = const EdgeInsets.all(12),
        circular = true;
 
   final String label;
@@ -45,6 +61,10 @@ final class ChunkyButton extends StatefulWidget {
 
   /// Feedback sound; null keeps the button silent (e.g. during play).
   final UiSound? sound;
+
+  /// Plays this rung of [UiAudio.playStep] instead of [sound], for a button
+  /// pressed again and again through a sequence.
+  final int? soundStep;
 
   @override
   State<ChunkyButton> createState() => _ChunkyButtonState();
@@ -101,8 +121,11 @@ class _ChunkyButtonState extends State<ChunkyButton> {
         onTapDown: enabled
             ? (_) {
                 _setPressed(true);
-                if (widget.sound case final sound?) {
-                  UiAudioScope.of(context).play(sound);
+                final audio = UiAudioScope.of(context);
+                if (widget.soundStep case final step?) {
+                  audio.playStep(step);
+                } else if (widget.sound case final sound?) {
+                  audio.play(sound);
                 }
               }
             : null,

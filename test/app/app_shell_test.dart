@@ -52,6 +52,7 @@ Widget _harness(Widget child, {UiAudio audio = const SilentUiAudio()}) =>
 
 final class _RecordingUiAudio implements UiAudio {
   final played = <UiSound>[];
+  final steps = <int>[];
   var musicResumes = 0;
 
   @override
@@ -59,6 +60,9 @@ final class _RecordingUiAudio implements UiAudio {
 
   @override
   void play(UiSound sound) => played.add(sound);
+
+  @override
+  void playStep(int step) => steps.add(step);
 
   @override
   void resumeMenuMusic() => musicResumes++;
@@ -178,6 +182,7 @@ void main() {
 
     await tester.tap(find.text('Level 1'));
     await tester.pumpAndSettle();
+    expect(audio.played, [UiSound.levelPick]);
     expect(find.text('Get a Perfect on Normal'), findsOneWidget);
     await tester.tap(find.text('Hard'));
     await tester.pumpAndSettle();

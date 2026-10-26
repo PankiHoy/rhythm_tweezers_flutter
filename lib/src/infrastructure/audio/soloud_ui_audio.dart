@@ -33,6 +33,7 @@ final class SoLoudUiAudio implements UiAudio {
   final AppLogger _logger;
   late final AppLifecycleListener _lifecycle;
   final Map<UiSound, AudioSource> _effects = {};
+  final List<AudioSource?> _steps = [];
   AudioSource? _music;
   SoundHandle? _musicHandle;
   Future<void>? _loading;
@@ -51,6 +52,9 @@ final class SoLoudUiAudio implements UiAudio {
       for (final sound in UiSound.values) {
         final source = await _tryLoad(_pathFor(sound));
         if (source != null) _effects[sound] = source;
+      }
+      for (final path in _sounds.steps) {
+        _steps.add(await _tryLoad(path));
       }
       _music = await _tryLoad(_sounds.menuMusic, mode: LoadMode.disk);
       if (_musicWanted) _startMusic();
@@ -78,6 +82,7 @@ final class SoLoudUiAudio implements UiAudio {
     UiSound.rankOk => _sounds.rankOk,
     UiSound.rankSuperb => _sounds.rankSuperb,
     UiSound.rankPerfect => _sounds.rankPerfect,
+    UiSound.levelPick => _sounds.levelPick,
   };
 
   Future<AudioSource?> _tryLoad(
@@ -106,11 +111,22 @@ final class SoLoudUiAudio implements UiAudio {
       volume:
           _volumeFor(sound) * (varied ? 0.92 + _random.nextDouble() * 0.1 : 1),
     );
-    // Repeated taps get a slight pitch spread so they never sound robotic.
+    // Repeated taps get a slight pitch spread (±25 cents, still in tune
+    // with the music) so they never sound robotic.
     if (varied) {
-      _mixer.setRelativePlaySpeed(handle, 0.97 + _random.nextDouble() * 0.06);
+      _mixer.setRelativePlaySpeed(handle, 0.985 + _random.nextDouble() * 0.03);
     }
   }
+
+  @override
+  void playStep(int step) {
+    if (_steps.isEmpty || !_mixer.isInitialized) return;
+    // Each rung is its own tuned recording, so it plays as is.
+    final source = _steps[step.clamp(0, _steps.length - 1)];
+    if (source != null) _mixer.play(source, volume: _stepVolume);
+  }
+
+  static const _stepVolume = 0.9;
 
   // Tuned phrases (confirm, back) stay in key with the music, so only the
   // short clicks vary.

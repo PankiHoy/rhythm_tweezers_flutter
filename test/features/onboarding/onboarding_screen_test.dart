@@ -10,13 +10,19 @@ import 'package:rhythm_tweezers/src/features/onboarding/presentation/widgets/sta
 import 'package:rhythm_tweezers/src/infrastructure/skins/placeholder_skin.dart';
 
 final class _RecordingUiAudio implements UiAudio {
+  final steps = <int>[];
   var musicResumes = 0;
 
   @override
   Future<void> preload() async {}
 
+  final played = <UiSound>[];
+
   @override
-  void play(UiSound sound) {}
+  void play(UiSound sound) => played.add(sound);
+
+  @override
+  void playStep(int step) => steps.add(step);
 
   @override
   void resumeMenuMusic() => musicResumes++;
@@ -76,7 +82,7 @@ void main() {
     for (final (title, preview) in [
       (_copy.welcomeTitle, null),
       (_copy.shortTitle, StagePreviewKind.shortHairs),
-      (_copy.curlyTitle, StagePreviewKind.curlyHair),
+      (_copy.curlyTitle, StagePreviewKind.curlyHairs),
       (_copy.normalTitle, StagePreviewKind.normal),
       (_copy.hardTitle, StagePreviewKind.hard),
       (_copy.rememberTitle, StagePreviewKind.remember),
@@ -97,7 +103,12 @@ void main() {
 
     expect(find.text(_copy.readyTitle), findsWidgets);
     expect(find.text(_copy.skip), findsNothing);
+    // Every Next climbs one rung; nothing else sounds on the way.
+    expect(uiAudio.steps, [0, 1, 2, 3, 4, 5]);
+    expect(uiAudio.played, isEmpty);
     await tester.tap(find.text(_copy.letsGo));
+    expect(uiAudio.played, [UiSound.levelStart]);
+    expect(uiAudio.steps, hasLength(6));
     await tester.pump();
     expect(finished, 0, reason: 'it fades into the level list backdrop');
     await tester.pump(const Duration(milliseconds: 400));

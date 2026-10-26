@@ -92,6 +92,8 @@ final class UiSoundKit {
     required this.rankOk,
     required this.rankSuperb,
     required this.rankPerfect,
+    required this.levelPick,
+    required this.steps,
     required this.menuMusic,
   });
 
@@ -107,7 +109,29 @@ final class UiSoundKit {
   final String rankOk;
   final String rankSuperb;
   final String rankPerfect;
+  final String levelPick;
+
+  /// The rungs of [UiAudio.playStep], lowest first.
+  final List<String> steps;
 
   /// Seamless loop played on the menu and level-selection screens.
   final String menuMusic;
+
+  List<String> get all => [
+    tap,
+    back,
+    denied,
+    confirm,
+    levelStart,
+    resume,
+    exitToLevels,
+    resultLine,
+    rankTryAgain,
+    rankOk,
+    rankSuperb,
+    rankPerfect,
+    levelPick,
+    ...steps,
+    menuMusic,
+  ];
 }

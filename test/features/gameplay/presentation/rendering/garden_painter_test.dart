@@ -11,6 +11,7 @@ import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/gar
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/garden_painter.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/pincer_entrance.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/stage_geometry.dart';
+import 'package:rhythm_tweezers/src/features/gameplay/presentation/rendering/tweezers_renderer.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/stage/pluck_effect_event.dart';
 import 'package:rhythm_tweezers/src/features/gameplay/presentation/stage/stage_scene.dart';
 import 'package:rhythm_tweezers/src/features/levels/domain/rhythm_chart.dart';
@@ -284,6 +285,78 @@ void main() {
       ),
       0,
       reason: 'nothing is drawn there before the flight',
+    );
+  });
+
+  testWidgets('a tap jabs the tweezers in towards the vegetable', (
+    tester,
+  ) async {
+    await loadAssets(tester);
+    final chart = chartWithSections([
+      [0, 1, 2],
+    ]);
+    final section = chart.sections.single;
+    final geometry = StageGeometry(_stageSize);
+
+    /// Grey, opaque pixels over the sprite of tweezers whose tips are at
+    /// [jaw], pointing along [direction].
+    Future<int> pixelsAround(
+      StageScene scene,
+      Offset jaw,
+      Offset direction,
+    ) async {
+      final painter = painterFor(scene);
+      final across = Offset(-direction.dy, direction.dx);
+      var count = 0;
+      await tester.runAsync(() async {
+        final recorder = ui.PictureRecorder();
+        painter.paint(Canvas(recorder), _stageSize);
+        final image = await recorder.endRecording().toImage(
+          _stageSize.width.round(),
+          _stageSize.height.round(),
+        );
+        final bytes = (await image.toByteData())!;
+        for (var along = 0.05; along < 0.95; along += 0.05) {
+          for (var side = -0.25; side <= 0.25; side += 0.05) {
+            final point =
+                jaw +
+                direction * geometry.pincerHeight * along +
+                across * geometry.pincerHeight * side;
+            final x = point.dx.round();
+            final y = point.dy.round();
+            if (x < 0 || y < 0 || x >= image.width || y >= image.height) {
+              continue;
+            }
+            final offset = (y * image.width + x) * 4;
+            final r = bytes.getUint8(offset);
+            final b = bytes.getUint8(offset + 2);
+            final a = bytes.getUint8(offset + 3);
+            if (a > 200 && (r - b).abs() < 30) count++;
+          }
+        }
+        image.dispose();
+      });
+      return count;
+    }
+
+    // Halfway between the first two hairs, so no hair is plucked.
+    const beat = 4.5;
+    final resting = StageScene()
+      ..begin(GameplayRun(chart, random: math.Random(1)))
+      ..moveToBeat(beat);
+    final jabbing = StageScene()
+      ..begin(GameplayRun(chart, random: math.Random(1)))
+      ..moveToBeat(beat - 0.06)
+      ..pincerSnapped()
+      ..moveToBeat(beat);
+    final pose = TweezersRenderer.travelPose(geometry, section, resting);
+    final jabbed = pose.jaw - pose.direction * geometry.pincerLungeDistance;
+
+    expect(jabbing.pincerClosed, isTrue);
+    expect(
+      await pixelsAround(jabbing, jabbed, pose.direction),
+      greaterThan(await pixelsAround(resting, jabbed, pose.direction) + 10),
+      reason: 'the jabbing tweezers sit closer to the vegetable',
     );
   });
 }

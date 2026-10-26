@@ -33,6 +33,9 @@ abstract interface class StageSceneView {
 
   /// 0–1 outward pull of the pincer along a held curly hair.
   double get longPullProgress;
+
+  /// 0–1 inward jab of the pincer after a tap.
+  double get pincerLunge;
   bool get pincerClosed;
 
   double get sectionSmileProgress;

@@ -1,0 +1,4 @@
+# Python dependencies for every tool in tool/, pinned for reproducible output.
+# Install with tool/setup.sh. Python 3.9+ (the macOS system Python).
+numpy==2.0.2      # tool/sfx: sound synthesis
+Pillow==11.3.0    # tool/app_icon: icon export

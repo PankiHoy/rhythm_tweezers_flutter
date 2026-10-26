@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../../../levels/domain/rhythm_chart.dart';
+import 'pincer_snap.dart';
 
 /// What the vegetable and the pincer are still reacting to in one run.
 ///
@@ -20,6 +21,7 @@ final class StageReactions {
   final double _smileBeats;
   final Map<int, int> _pluckCounts = {};
   double? _lastPluckBeat;
+  double? _lastSnapBeat;
   double? _smileBeat;
   int? _smilingSectionIndex;
   double? _catchUpStartBeat;
@@ -42,6 +44,10 @@ final class StageReactions {
       _smilingSectionIndex = cue.sectionIndex;
     }
   }
+
+  /// The player tapped at [beat]: the tweezers snap whether or not a hair
+  /// was there.
+  void recordSnap({required double beat}) => _lastSnapBeat = beat;
 
   /// The pincer was held on [fromBeat] and rejoins the clock from [beat].
   void startPincerCatchUp({required double fromBeat, required double beat}) {
@@ -67,12 +73,21 @@ final class StageReactions {
     return ((beat - started) / _tickBeats).clamp(0.0, 1.0);
   }
 
-  /// The jaws stay shut for one authored tick after a pluck.
+  /// The jaws are shut through a snap, and for one authored tick after a
+  /// pluck (a curly hair is plucked when it is released, not tapped).
   bool pincerClosedAt(double beat) {
+    final snapped = _lastSnapBeat;
+    if (snapped != null && PincerSnap.closedAt(beat - snapped)) return true;
     final plucked = _lastPluckBeat;
     if (plucked == null) return false;
     final elapsed = beat - plucked;
     return elapsed >= 0 && elapsed < _tickBeats;
+  }
+
+  /// How far in the tweezers are jabbing, 0–1.
+  double pincerLungeAt(double beat) {
+    final snapped = _lastSnapBeat;
+    return snapped == null ? 0 : PincerSnap.depthAt(beat - snapped);
   }
 
   double smileProgress(double beat, {required int sectionIndex}) {

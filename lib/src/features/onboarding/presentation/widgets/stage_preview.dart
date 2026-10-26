@@ -17,7 +17,7 @@ enum StagePreviewKind {
   shortHairs,
 
   /// A curly hair between two short ones.
-  curlyHair,
+  curlyHairs,
 
   /// A busier beard, every hair in sight.
   normal,
@@ -62,7 +62,7 @@ final class StagePreview extends StatefulWidget {
         (2, HairKind.short),
         (3, HairKind.short),
       ],
-      StagePreviewKind.curlyHair => const [
+      StagePreviewKind.curlyHairs => const [
         (0, HairKind.short),
         (1.5, HairKind.long),
         (3, HairKind.short),
@@ -167,6 +167,7 @@ class _StagePreviewState extends State<StagePreview>
     final hairs = _chart.hairs;
     while (_nextCue < hairs.length && hairs[_nextCue].targetBeat <= beat) {
       final cue = hairs[_nextCue++];
+      _scene.pincerSnapped();
       session.registerPress(_chart.timeline.durationAtBeat(cue.targetBeat));
       if (!cue.isLong) _scene.shortHairPlucked(cue);
     }

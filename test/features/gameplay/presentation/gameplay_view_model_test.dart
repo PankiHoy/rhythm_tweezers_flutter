@@ -187,6 +187,40 @@ void main() {
     viewModel.dispose();
   });
 
+  testWidgets('every tap snaps the tweezers, even with no hair to pluck', (
+    tester,
+  ) async {
+    final audio = FakeRhythmAudioEngine();
+    final viewModel = _createViewModel(_chart, audio)
+      ..initializeForTesting(_chart, beat: 1);
+
+    // Nothing is due on beat 1: the tap misses every hair.
+    audio.position = _chart.timeline.durationAtBeat(1);
+    viewModel.press();
+    viewModel.stage.moveToBeat(1.06);
+
+    expect(viewModel.stage.pincerClosed, isTrue);
+    expect(viewModel.stage.pincerLunge, greaterThan(0.9));
+    expect(audio.perfectPluckTones, isEmpty);
+    expect(audio.nearPlucks, 0);
+
+    viewModel.dispose();
+  });
+
+  testWidgets('a tap outside play does not snap the tweezers', (tester) async {
+    final audio = FakeRhythmAudioEngine();
+    final viewModel = _createViewModel(_chart, audio)
+      ..initializeForTesting(_chart, phase: GameplayPhase.paused, beat: 1);
+
+    audio.position = _chart.timeline.durationAtBeat(1);
+    viewModel.press();
+    viewModel.stage.moveToBeat(1.06);
+
+    expect(viewModel.stage.pincerClosed, isFalse);
+    expect(viewModel.stage.pincerLunge, 0);
+    viewModel.dispose();
+  });
+
   testWidgets('sprite stage decodes and paints the supplied atlases', (
     tester,
   ) async {

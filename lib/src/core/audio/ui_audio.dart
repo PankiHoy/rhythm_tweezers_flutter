@@ -19,6 +19,9 @@ enum UiSound {
   rankOk,
   rankSuperb,
   rankPerfect,
+
+  /// A level tile opening its mode picker: a question, not yet a choice.
+  levelPick,
 }
 
 /// Menu sound effects and background music.
@@ -28,6 +31,12 @@ enum UiSound {
 abstract interface class UiAudio {
   Future<void> preload();
   void play(UiSound sound);
+
+  /// One rung of a rising run, for a sequence stepped through by repeated
+  /// taps (the onboarding's Next), so fast taps play a tune instead of one
+  /// sound over and over. Rungs count from 0; past the top rung the top one
+  /// repeats.
+  void playStep(int step);
 
   /// Starts or fades back in the menu loop. Safe to call repeatedly.
   void resumeMenuMusic();
@@ -44,6 +53,9 @@ final class SilentUiAudio implements UiAudio {
 
   @override
   void play(UiSound sound) {}
+
+  @override
+  void playStep(int step) {}
 
   @override
   void resumeMenuMusic() {}

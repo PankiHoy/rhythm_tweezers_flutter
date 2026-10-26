@@ -107,7 +107,10 @@ final class OnboardingCard extends StatelessWidget {
                       : Icons.arrow_forward_rounded,
                   tone: ChunkyButtonTone.accent,
                   fontSize: 24,
-                  sound: step.isLast ? UiSound.levelStart : UiSound.confirm,
+                  // Each Next is one note higher, so paging through plays a
+                  // rising run that Let's go finishes.
+                  sound: UiSound.levelStart,
+                  soundStep: step.isLast ? null : step.index,
                   onPressed: onNext,
                 ),
               ],

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/skin/game_skin.dart';
-import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../gameplay/presentation/rendering/vegetable_portrait_painter.dart';
 import '../../../gameplay/presentation/widgets/vegetable_portrait.dart';
 import '../../../levels/domain/game_mode.dart';
-import '../../../levels/presentation/mode_presentation.dart';
+import '../../../levels/presentation/mode_badges.dart';
 import '../onboarding_step.dart';
 import 'stage_preview.dart';
 
@@ -29,7 +28,7 @@ final class OnboardingIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) => switch (step) {
     OnboardingStep.shortHairs => _stage(StagePreviewKind.shortHairs, null),
-    OnboardingStep.curlyHairs => _stage(StagePreviewKind.curlyHair, null),
+    OnboardingStep.curlyHairs => _stage(StagePreviewKind.curlyHairs, null),
     OnboardingStep.normalMode => _stage(
       StagePreviewKind.normal,
       GameMode.normal,
@@ -49,33 +48,15 @@ final class OnboardingIllustration extends StatelessWidget {
       children: [
         StagePreview(kind: kind, sprites: sprites),
         if (mode != null)
-          Positioned(right: -10, top: -12, child: _ModeSticker(mode: mode)),
+          Positioned(
+            right: -10,
+            top: -12,
+            child: Transform.rotate(
+              angle: 0.12,
+              child: ModeBadge(mode: mode, diameter: 56, raised: true),
+            ),
+          ),
       ],
     ),
   );
-}
-
-final class _ModeSticker extends StatelessWidget {
-  const _ModeSticker({required this.mode});
-
-  final GameMode mode;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = RhythmPalette.of(context);
-    return Transform.rotate(
-      angle: 0.12,
-      child: Container(
-        width: 56,
-        height: 56,
-        alignment: Alignment.center,
-        decoration: ShapeDecoration(
-          color: mode.tint(palette),
-          shape: CircleBorder(side: BorderSide(color: palette.ink, width: 3.5)),
-          shadows: [BoxShadow(color: palette.ink, offset: const Offset(0, 4))],
-        ),
-        child: Icon(mode.icon, size: 34, color: palette.ink),
-      ),
-    );
-  }
 }

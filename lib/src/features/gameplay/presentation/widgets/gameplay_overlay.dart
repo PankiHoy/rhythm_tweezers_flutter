@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../../core/branding/app_brand.dart';
+import '../../../../core/ui/widgets/screen_frame.dart';
 import '../../../levels/presentation/level_names.dart';
 import '../gameplay_state.dart';
 import '../gameplay_view_model.dart';
@@ -44,8 +45,7 @@ final class GameplayOverlay extends StatelessWidget {
       children: [
         if (_hudPhases.contains(state.phase))
           IgnorePointer(
-            child: SafeArea(
-              minimum: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+            child: ScreenFrame(
               child: Align(
                 alignment: Alignment.bottomLeft,
                 child: VegetableCounter(hud: viewModel.hud),

@@ -9,6 +9,7 @@ import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../../core/ui/widgets/chunky_button.dart';
 import '../../../../core/ui/widgets/ribbon_banner.dart';
+import '../../../../core/ui/widgets/screen_frame.dart';
 import '../../../levels/domain/game_mode.dart';
 import '../../../levels/presentation/level_names.dart';
 import '../../../levels/presentation/mode_presentation.dart';
@@ -54,8 +55,7 @@ final class ModePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final brand = AppBrand.of(context);
     final palette = RhythmPalette.of(context);
-    return SafeArea(
-      minimum: const EdgeInsets.all(16),
+    return ScreenFrame(
       child: Center(
         child: FittedBox(
           fit: BoxFit.scaleDown,

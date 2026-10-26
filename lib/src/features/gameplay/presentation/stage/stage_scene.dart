@@ -58,6 +58,9 @@ final class StageScene implements StageSceneView {
   }
 
   /// A short hair was plucked at the current position.
+  /// The player tapped: the tweezers snap and jab, hair or no hair.
+  void pincerSnapped() => _reactions?.recordSnap(beat: _beat);
+
   void shortHairPlucked(HairCue cue) {
     _recordPluck(cue, beat: _beat);
     _emitPluckEffect(cue, jawBeat: _beat, pullProgress: 0);
@@ -166,6 +169,9 @@ final class StageScene implements StageSceneView {
     if (reactions == null || reactions.pincerCatchUpFromBeat == null) return 0;
     return (1 - reactions.pincerCatchUpProgress(_beat)).clamp(0.0, 1.0);
   }
+
+  @override
+  double get pincerLunge => _reactions?.pincerLungeAt(_beat) ?? 0;
 
   @override
   bool get pincerClosed =>

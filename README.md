@@ -30,7 +30,10 @@ short-hair, curly-hair, section reaction, and memory cover mechanics.
 - Native SoLoud mixer clock shared by music and scheduled sound effects.
 - Input judgement against the audio position rather than Flutter frame time.
 - Smooth pincer movement derived from chart BPM and section progress.
-- Sprite-based vegetable, face, hair, pincer, and pluck-effect rendering.
+- Sprite-based vegetable, face, hair, pincer, and pluck-effect rendering, with
+  proportions calibrated on the reference game.
+- The tweezers fly in along a parabola before each response and snap and jab
+  in towards the vegetable on every tap, hair or no hair.
 - Progressive face reactions and alternating vegetable skins between sections.
 - Normal and Hard modes per level. Hard tightens the timing windows and adds
   full or partial Remember covers ("Mystery Leaves") over the beard; it opens once the level is
@@ -49,15 +52,17 @@ short-hair, curly-hair, section reaction, and memory cover mechanics.
 - In-game HUD in the reference style: a vegetable counter in the bottom-left
   corner showing how many vegetables are left, including the current one.
 - Judge-style results: a name tag, up to three remarks revealed in turn, and a
-  Try Again / OK / Superb / Perfect stamp. Best results persist per level.
+  Try Again / OK / Superb / Perfect stamp. Best results persist per level and
+  mode.
 - A "Cleared!" celebration right after the last vegetable, over the musical
   outro (burst, cheering vegetables, confetti, fanfare and cheer). The results
   follow once the song ends, never later than the chart end, with a white
   flash.
 - Pause menu with Resume, Try again, and Levels.
-- Menu music, menu sounds, READY/GO voice cues locked to the song's beat grid
-  (scheduled on the native audio clock, also after a pause), and result
-  jingles. Gameplay taps never play UI sounds.
+- Menu music, synthesized sitar menu sounds, READY/GO voice cues locked to the
+  song's beat grid (scheduled on the native audio clock, also after a pause),
+  and result jingles; the music fades on pause and at the end of a run.
+  Gameplay taps never play UI sounds.
 - Iris-wipe transition into and out of a level, with a random shape
   (circle, star, heart, onion).
 
@@ -66,11 +71,11 @@ short-hair, curly-hair, section reaction, and memory cover mechanics.
 Tap anywhere to pluck a short hair. Press and hold to catch a curly hair; the
 game completes the pull automatically at its authored release beat.
 
-| Result | Timing window | Visual outcome |
-| --- | ---: | --- |
-| Perfect | up to ±45 ms | the complete hair is removed |
-| Near | up to ±135 ms | half remains and only the detached half falls |
-| Miss | outside the near window | the hair remains; nothing falls |
+| Result | Normal | Hard | Visual outcome |
+| --- | ---: | ---: | --- |
+| Perfect | up to ±45 ms | up to ±35 ms | the complete hair is removed |
+| Near | up to ±135 ms | up to ±100 ms | half remains and only the detached half falls |
+| Miss | outside | outside | the hair remains; nothing falls |
 
 The score runs from 0 to 100: a perfect pluck is worth two points, a near
 pluck one, and a miss none. The score is rounded down, so only an all-perfect
@@ -104,19 +109,23 @@ lib/src/
 ├── app/             # Material app and route table
 ├── bootstrap/       # Composition root and production dependency wiring
 ├── core/
+│   ├── audio/       # UI sound port
 │   ├── branding/    # Product name, judge copy, rank labels
 │   ├── diagnostics/ # Logging contract
 │   ├── skin/        # Swappable sprite and sound asset manifest
-│   └── ui/          # Theme tokens, typography, shared widgets
+│   └── ui/          # Theme tokens, typography, transitions, shared widgets
 ├── features/
-│   ├── gameplay/     # Session, scoring, HUD, results
-│   ├── level_select/ # Level cards and lock state
-│   ├── levels/       # Catalog, unlock rules, level packages
+│   ├── gameplay/     # Session, scoring, stage renderer, HUD, results
+│   ├── level_select/ # Level tiles, lock state, mode picker
+│   ├── levels/       # Catalog, unlock rules, modes, level packages
 │   ├── menu/         # Main menu
-│   ├── progress/     # Best results and persistence port
+│   ├── onboarding/   # First-launch explainer cards
+│   ├── progress/     # Best results per mode and persistence port
 │   ├── settings/     # Persisted gameplay calibration
 │   └── startup/      # Splash and warm-up
 └── infrastructure/   # SoLoud, bundled levels, skins, preferences adapters
+
+tool/                 # Sound synthesis, level import, app icon (docs/tooling.md)
 ```
 
 Concrete adapters are bound only in the composition root. The gameplay view
@@ -139,11 +148,10 @@ flutter run
 
 The app is configured for landscape orientation.
 
-### iPhone release launch without a debugger
+### On an iPhone
 
-Open `ios/Runner.xcworkspace`, select the **Runner Release** scheme, and run it
-once to install an AOT release build. The installed app can then be opened from
-the iPhone home screen without an attached Flutter debugger.
+Build a release and install it with `xcrun devicectl`; the exact commands,
+signing, and troubleshooting are in [docs/tooling.md](docs/tooling.md).
 
 ### Bundled level packages
 
@@ -188,8 +196,10 @@ is drawn in code with the bundled Fredoka font (SIL OFL) and does not use
 third-party sprites.
 
 Sound sources are listed in [assets/sfx/CREDITS.md](assets/sfx/CREDITS.md).
-Every sound is named in the skin (`SoundKit` and `UiSoundKit`). To replace
-sounds, put files named after their role (`tap`, `back`, `denied`, `confirm`,
+Every sound is named in the skin (`SoundKit` and `UiSoundKit`). The menu's
+sitar sounds are synthesized by `tool/sfx` (see
+[tool/sfx/README.md](tool/sfx/README.md)). To replace sounds with files,
+put files named after their role (`tap`, `back`, `denied`, `confirm`,
 `level_start`, `resume`, `exit_to_levels`, `result_line`, `rank_try_again`, `rank_ok`, `rank_superb`,
 `rank_perfect`, `ready`, `go`, `cleared_fanfare`, `cheer`, `menu_music`; any
 format ffmpeg reads) in one folder and run:
@@ -204,27 +214,31 @@ Android (including the Android adaptive icon):
 
 ```sh
 flutter test tool/app_icon/render_app_icon_test.dart
-python3 tool/app_icon/export_app_icons.py
+tool/.venv/bin/python tool/app_icon/export_app_icons.py   # after tool/setup.sh
 ```
 
 ## Quality checks
 
 ```sh
+dart format lib test tool
 flutter analyze
 flutter test
+tool/.venv/bin/python -m unittest discover -s tool/sfx/tests
 ```
 
 The test suite covers chart parsing, the level catalog, variable-tempo
 conversion, timing windows, hold behaviour, scoring and judge remarks, progress
 persistence and unlocks, audio scheduling, tone sequencing, lifecycle handling,
 HUD update frequency, sprite-stage rendering, game modes and their unlocks,
-onboarding cards, and the splash, level-select, mode-picker, onboarding,
-results, and locked-route flows.
+onboarding cards, the calibrated stage proportions and tweezers motion, and
+the splash, level-select, mode-picker, onboarding, results, and locked-route
+flows. The sound tools have their own tests, including a check that every
+installed sound matches its recipe.
 
 ## Current scope
 
-Two bundled levels are playable through the menu in Normal and Hard. The next
-items are filling the reserved level slots and importing user levels; see
+Two bundled levels are playable through the menu in Normal and Hard. Next come
+stars and mastery, then the levels, bosses, and district map; see
 [the roadmap](docs/roadmap.md). See [the release checklist](docs/release_checklist.md)
 for the external credentials, licensed assets, and store metadata still needed.
 

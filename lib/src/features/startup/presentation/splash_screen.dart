@@ -7,6 +7,7 @@ import '../../../core/ui/theme/rhythm_theme.dart';
 import '../../../core/ui/widgets/chunky_button.dart';
 import '../../../core/ui/widgets/onion_mascot.dart';
 import '../../../core/ui/widgets/scenery.dart';
+import '../../../core/ui/widgets/screen_frame.dart';
 import '../../../core/ui/widgets/title_lockup.dart';
 import '../application/app_startup.dart';
 
@@ -73,8 +74,7 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       backgroundColor: palette.skyTop,
       body: _Sky(
-        child: SafeArea(
-          minimum: const EdgeInsets.all(20),
+        child: ScreenFrame(
           child: Stack(
             children: [
               Center(
@@ -97,11 +97,14 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               Align(
-                alignment: Alignment.bottomCenter,
+                // The disclaimer sits where the main menu shows it.
+                alignment: _error == null
+                    ? Alignment.bottomLeft
+                    : Alignment.bottomCenter,
                 child: _error == null
                     ? Text(
                         brand.disclaimer,
-                        style: RhythmType.body(13, color: palette.inkSoft),
+                        style: RhythmType.body(11, color: palette.inkSoft),
                       )
                     : Row(
                         mainAxisSize: MainAxisSize.min,

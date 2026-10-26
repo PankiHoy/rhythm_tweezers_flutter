@@ -49,3 +49,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Python environment for the tools in tool/ (see tool/setup.sh)
+/tool/.venv/
+__pycache__/

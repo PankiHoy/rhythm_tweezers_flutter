@@ -76,6 +76,9 @@ final class StageGeometry {
   /// How far a curly hair is pulled before it lets go, against hair length.
   static const _pullPerHairLength = 0.75;
 
+  /// How deep the tweezers jab in on a tap, against hair length.
+  static const _lungePerHairLength = 0.35;
+
   /// The leaves are drawn slightly larger than the body's sprite scale.
   static const _coverPerBodyScale = 1.063;
 
@@ -94,6 +97,7 @@ final class StageGeometry {
   );
   late final double hairLength = _hairSourceLength * bodyScale;
   late final double longHairPullDistance = hairLength * _pullPerHairLength;
+  late final double pincerLungeDistance = hairLength * _lungePerHairLength;
   late final double pincerHeight = _pincerSourceHeight * bodyScale;
 
   /// Scale of the Remember cover sprites.

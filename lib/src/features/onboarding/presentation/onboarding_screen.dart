@@ -8,6 +8,7 @@ import '../../../core/skin/game_skin.dart';
 import '../../../core/ui/theme/rhythm_theme.dart';
 import '../../../core/ui/widgets/chunky_button.dart';
 import '../../../core/ui/widgets/scenery.dart';
+import '../../../core/ui/widgets/screen_frame.dart';
 import 'onboarding_step.dart';
 import 'widgets/onboarding_card.dart';
 
@@ -103,8 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           const SkyBackdrop(),
           const GardenHill.back(),
           const GardenHill.front(),
-          SafeArea(
-            minimum: const EdgeInsets.fromLTRB(32, 16, 32, 14),
+          ScreenFrame(
             child: Stack(
               children: [
                 AnimatedSwitcher(
@@ -122,15 +122,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 if (!_step.isLast)
                   Align(
                     alignment: Alignment.topRight,
-                    child: ChunkyButton(
+                    child: ChunkyButton.compact(
                       label: copy.skip,
                       icon: Icons.fast_forward_rounded,
-                      fontSize: 16,
                       sound: UiSound.back,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 8,
-                      ),
                       onPressed: _skip,
                     ),
                   ),

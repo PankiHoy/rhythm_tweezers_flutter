@@ -9,7 +9,7 @@ import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../levels/domain/game_mode.dart';
 import '../../../levels/presentation/level_names.dart';
-import '../../../levels/presentation/mode_presentation.dart';
+import '../../../levels/presentation/mode_badges.dart';
 import '../../../progress/presentation/rank_presentation.dart';
 import '../level_select_view_model.dart';
 import 'level_plaque.dart';
@@ -59,9 +59,11 @@ class _LevelTileState extends State<LevelTile>
   void _press() {
     _setPressed(true);
     final tile = widget.tile;
-    UiAudioScope.of(context).play(
-      tile.unlocked || !tile.entry.available ? UiSound.tap : UiSound.denied,
-    );
+    UiAudioScope.of(context).play(switch (tile) {
+      _ when !tile.entry.available => UiSound.tap,
+      _ when tile.unlocked => UiSound.levelPick,
+      _ => UiSound.denied,
+    });
   }
 
   void _activate() {
@@ -147,12 +149,15 @@ class _LevelTileState extends State<LevelTile>
                           Positioned(
                             right: -12,
                             top: -12,
-                            child: _HardClearBadge(
-                              color: rankColor(
+                            child: ModeBadge(
+                              mode: GameMode.hard,
+                              diameter: 44,
+                              fill: rankColor(
                                 RhythmPalette.of(context),
                                 hard.bestRank,
                                 perfect: hard.perfectCleared,
                               ),
+                              iconColor: RhythmPalette.of(context).surface,
                             ),
                           ),
                       ],
@@ -198,27 +203,5 @@ class _LevelTileState extends State<LevelTile>
     return required == null
         ? ''
         : brand.menu.perfectToUnlock(required.displayName(brand.menu));
-  }
-}
-
-/// Round sticker in the tile's corner, tinted with the best Hard rank.
-final class _HardClearBadge extends StatelessWidget {
-  const _HardClearBadge({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = RhythmPalette.of(context);
-    return Container(
-      width: 44,
-      height: 44,
-      alignment: Alignment.center,
-      decoration: ShapeDecoration(
-        color: color,
-        shape: CircleBorder(side: BorderSide(color: palette.ink, width: 3.5)),
-      ),
-      child: Icon(GameMode.hard.icon, size: 28, color: palette.surface),
-    );
   }
 }

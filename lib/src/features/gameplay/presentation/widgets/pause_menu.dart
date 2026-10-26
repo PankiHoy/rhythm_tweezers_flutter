@@ -5,6 +5,7 @@ import '../../../../core/branding/app_brand.dart';
 import '../../../../core/ui/theme/rhythm_theme.dart';
 import '../../../../core/ui/widgets/chunky_button.dart';
 import '../../../../core/ui/widgets/outlined_text.dart';
+import '../../../../core/ui/widgets/screen_frame.dart';
 
 /// Corner button that pauses a running level.
 final class PauseButton extends StatelessWidget {
@@ -13,8 +14,7 @@ final class PauseButton extends StatelessWidget {
   final VoidCallback onPause;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    minimum: const EdgeInsets.all(14),
+  Widget build(BuildContext context) => ScreenFrame(
     child: Align(
       alignment: Alignment.topRight,
       child: ChunkyButton.icon(

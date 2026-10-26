@@ -8,6 +8,7 @@ import '../../../core/ui/theme/rhythm_theme.dart';
 import '../../../core/ui/widgets/chunky_button.dart';
 import '../../../core/ui/widgets/ribbon_banner.dart';
 import '../../../core/ui/widgets/scenery.dart';
+import '../../../core/ui/widgets/screen_frame.dart';
 import '../../levels/domain/game_mode.dart';
 import '../../levels/domain/level_id.dart';
 import 'level_select_view_model.dart';
@@ -37,8 +38,6 @@ final class LevelSelectScreen extends StatefulWidget {
 }
 
 class _LevelSelectScreenState extends State<LevelSelectScreen> {
-  static const _sideMargin = 24.0;
-
   late final LevelSelectViewModel _viewModel = widget.createViewModel();
 
   var _musicRequested = false;
@@ -69,20 +68,19 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
     final palette = RhythmPalette.of(context);
     final brand = AppBrand.of(context);
     // The tile row scrolls edge to edge, under the notch and home bar; only
-    // its resting position and the header keep clear of them.
-    final insets = MediaQuery.paddingOf(context);
-    final rowStart = insets.left + _sideMargin;
-    final rowEnd = insets.right + _sideMargin;
+    // its resting position and the header keep to the screen frame.
+    final frame = ScreenFrame.insetsOf(context);
+    final rowStart = frame.left;
+    final rowEnd = frame.right;
     return Scaffold(
       backgroundColor: palette.stripeLight,
       body: Stack(
         fit: StackFit.expand,
         children: [
           const StripeBackdrop(),
-          SafeArea(
+          ScreenFrame(
             left: false,
             right: false,
-            minimum: const EdgeInsets.only(top: 14, bottom: 12),
             child: Column(
               children: [
                 Padding(

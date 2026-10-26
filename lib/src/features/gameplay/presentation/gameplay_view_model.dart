@@ -314,7 +314,9 @@ final class GameplayViewModel {
     if (phase != GameplayPhase.playing || run == null) return;
     // Input is judged against the native song head, never a Flutter frame.
     final inputPosition = _audio.position;
-    _stage.moveTo(inputPosition);
+    _stage
+      ..moveTo(inputPosition)
+      ..pincerSnapped();
     final judgement = run.session.registerPress(
       _settings.judgementPositionFor(inputPosition),
       eventPosition: inputPosition,

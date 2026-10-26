@@ -2,102 +2,153 @@
 
 ## Product direction
 
-Rhythm Tweezers should become a small level-based rhythm game where each
-composition is a self-contained pair of music and Remix chart data. New levels
-should eventually be generated and imported in the same package format.
+Rhythm Tweezers is a level-based rhythm game built on one mechanic, plucking
+hairs in the rhythm they grew, made deep rather than wide: levels grouped into
+districts on a map, a boss remix closing each district, stars that open the
+way forward, mastery that rewards playing again, an endless mode, and
+cosmetics earned by playing.
 
-## Priority order
+Every level is a self-contained pair of music and Remix chart data, so new
+levels can be imported or generated in the same package format.
 
-### P0 — gameplay HUD ✅
+The working name and the placeholder art, sound, and music stay until the core
+game is finished; replacing them is the first step of the App Store release.
+Levels are designed by hand for now; generating and importing them come after
+release.
 
-- Vegetable counter in the bottom-left corner, as in the reference game
-  (vegetables left, including the current one).
-- 0–100 score with Try Again / OK / Superb / Perfect ranks and judge remarks on
-  the results screen.
+## Done
 
-### P1 — app shell and progression ✅
+- **Core gameplay:** short and curly hairs judged against the audio clock,
+  section reactions, pause, count-in, "Cleared!" celebration, and judge-style
+  results with Try Again / OK / Superb / Perfect ranks.
+- **App shell:** splash, title menu, level select with unlock rules and a
+  mode picker, iris-wipe transitions, per-mode progress that persists.
+- **Modes:** Normal, and Hard (tighter windows and Mystery Leaves), opening
+  per level after a Perfect on Normal.
+- **Onboarding:** illustrated cards with live stage previews, shown once to
+  new players and replayable from "How to play".
+- **Presentation:** stage proportions, beard, tweezers flight, and leaves
+  calibrated on the reference game; the tweezers snap and jab on every tap;
+  sitar menu sounds that match what each button does (a rising run while
+  paging the onboarding), menu loop, and music fades; one screen frame so
+  corner buttons never jump.
 
-- Splash screen with a 1.6 s minimum display time; native launch screens use
-  the same colour.
-- Title-card main menu and game-select style level screen.
-- Five catalog slots in `assets/levels/catalog.json`: slots 1–3 are reserved
-  ("coming soon" silhouettes), slot 4 is `classic`, slot 5 is `groove`. The
-  level number is the position in the manifest.
-- `groove` unlocks after a Perfect on `classic`; progress persists per level.
+## Next version: stars and mastery
 
-### P2 — pause and navigation ✅
+### Stars
 
-- The pause screen has Resume, Try again, and Levels.
-- The results and error screens also return to level selection.
+Stars replace "Perfect to unlock" as the way forward; a Perfect stays the top
+achievement on every level.
 
-### Polish ✅
+- Each level awards stars per mode: OK 1, Superb 2, Perfect 3, on Normal and
+  again on Hard. Only the best result per mode counts.
+- Levels open on a **star total** rather than a Perfect on one specific level
+  (and later districts and bosses, the same way). Hard still opens per level
+  after a Perfect on Normal.
+- The total is shown on the level select and on the results screen when it
+  grows.
+- Stars count in on the results screen one by one, each on the next rung of
+  the step ladder (`UiAudio.playStep`), so a three-star result climbs three
+  notes.
+- Turn off the playtest switch (`AppComposition.unlockPolicy`) once the star
+  rules are in.
 
-- "Cleared!" end-of-level celebration in the reference style, timed from the
-  last vegetable rather than the chart end.
-- Random iris-wipe transition into and out of levels.
-- Sound set: original sitar phrases for Play, Back, level start, Resume, and
-  exit to levels; synthesized taps; Indian menu loop; READY/GO voice locked
-  to the beat (retries and resumes only); fanfare, cheer, and result jingles.
-- App icon, level importer (`tool/levels/import_level.py`), and sound
-  importer (`tool/sfx/import_sounds.sh`).
+### Mastery
 
-### Next up
+Rewards replaying a level after it is cleared.
 
-- Fill slots 1–3 with levels (import community `.riq` / `.rhre3` files),
-  play all five, then reorder the manifest by difficulty.
-- Turn off the playtest switch (`AppComposition.unlockPolicy`) so the
-  unlock rules apply again, and decide each level's unlock rule.
-- New result sounds: a cheer for Superb, a bigger one for Perfect, a plain
-  default for OK; revisit the end-of-level melody.
+- Per level and mode, record how far taps land from the beat on average (in
+  milliseconds) and how steady they are.
+- Show both on the results screen and with the level's best result; mark a
+  new best mastery as well as a new best score.
 
-### P3 — game modes ✅
+### First-play guide
 
-- Normal and Hard per level, chosen in a mode picker after tapping a level.
-- Hard: tighter windows (perfect 35 ms, near 100 ms instead of 45/135 ms) and
-  the Remember leaf covers ("Mystery Leaves" to the player). Normal never
-  covers the beard.
-- Hard opens per level after a Perfect on Normal. Catalog unlock rules count
-  Normal unless they name a mode (`{"perfect": "<id>", "mode": "hard"}`).
-- Progress is stored per mode (`progress.modes.v2`); older saves are read as
-  Normal.
+After the onboarding's "Let's go!", the game walks a new player into their
+first level, the way games usually do: no reading, just one obvious thing to
+press at each step.
 
-### P4 — importing user levels
+- On the level list, everything but Level 1 dims and a hand taps at the
+  Level 1 tile in time with the menu music.
+- In the mode picker, the same hand shows Normal; Hard and the close
+  button stay quiet.
+- The guide shows only until the first level is started, is skipped for
+  returning players, and never blocks: tapping anywhere else still works.
+- It remembers that it ran with the onboarding's "seen" flag, and a replay
+  from "How to play" does not show it again.
 
-- Let the user add a music + Remix JSON pair directly from the phone.
-- Validate the package before it becomes selectable.
-- Support the established pair contract:
+## Then: levels, bosses, and the map
 
-  ```text
-  level/
-  ├── music.<supported audio extension>
-  └── remix.json
-  ```
+### Levels and bosses
 
-- Keep parsing, validation, audio offset, section cues, long-hair timing, and
-  completion sounds data-driven.
+Designed together, by hand: the levels are written first, and each group's
+boss is designed alongside them.
 
-### P5 — first-launch onboarding ✅
+- Levels grouped into districts of four or five, ordered by difficulty;
+  the reserved catalog slots are filled with them.
+- A boss remix closes every district: one long level that mixes the patterns,
+  curly hairs, and Mystery Leaves of the district's levels, in the style of
+  the reference series' remixes. It opens on the district's star total, opens
+  the next district when cleared, and has Normal and Hard like any level.
 
-- Shown once to players with no progress, on the way to the level list;
-  skippable, and replayable from "How to play" on the main menu.
-- Illustrated cards only, no practice run: short hairs, curly hairs, Normal,
-  Hard, and Mystery Leaves (the Remember mechanic), each with a live stage
-  preview drawn with the skin's sprites; players learn on the first, easy
-  levels. Pages slide over a fixed backdrop, and "Let's go!" fades into the
-  level list.
+### District map
 
-### P6 — level authoring pipeline
+Right after the levels exist; it replaces the five-slot level grid.
 
-- Generate new levels in the same Remix package format.
-- Keep generated music and chart data as a validated pair.
-- Add fixture/golden checks so generated levels cannot silently lose tempo,
+- Districts (streets) laid out on a scrollable map, each with its levels and
+  its boss at the end.
+- Locked districts show the star total they need; opened ones show stars
+  earned out of the stars available.
+- The mode picker opens from a level on the map as it does from the grid
+  today.
+
+### Endless salon
+
+After the levels, since it draws on them.
+
+- Customers arrive one after another with patterns drawn from the levels
+  already played, the tempo rising as the shift goes on.
+- Three missed vegetables end the shift; the result is the number of
+  customers served, kept as a personal best.
+- Opens after the first boss.
+
+## Closer to release
+
+### Cosmetics
+
+Earned by playing, never bought, for now.
+
+- **Tweezers skins:** colours and styles of the tweezers.
+- **Head accessories for the vegetables:** hats, rings, earrings, and the
+  like, worn by every customer or picked per vegetable.
+- Unlocked by stars, Perfects, bosses, mastery, and endless-salon records;
+  chosen in a wardrobe screen reached from the menu.
+- Accessories are drawn as part of the skin, anchored to the body sprites like
+  the face, so a replacement skin brings its own.
+
+## App Store release
+
+Starts once version 1 is complete.
+
+- **Own identity:** a new name and copy (`default_brand.dart`), and original or
+  licensed sprites, sounds, and music in place of the placeholder skin; the
+  atlas region tables move into the skin.
+- Store listing, screenshots, privacy details, and the release checklist in
+  [release_checklist.md](release_checklist.md).
+
+## After release
+
+- **Daily customer:** the same generated remix for every player each day.
+- **Leaderboards:** Game Center boards for the daily customer, the endless
+  salon, and mastery.
+- **Level authoring pipeline:** generate new levels in the same Remix package
+  format, keeping music and chart data as a validated pair, with
+  fixture/golden checks so a generated level cannot silently lose tempo,
   section, long-hair, or completion-cue information.
-
-### Asset replacement
-
-- Replace the placeholder skin (third-party sprites and sounds) with original
-  or licensed assets, and move the atlas region table into the skin.
-- Replace the working brand (name, rank terms) in `default_brand.dart`.
+- **Importing levels:** add a music + Remix JSON pair from the phone,
+  validated before it becomes selectable, on the established pair contract
+  (`level/music.<extension>` + `level/remix.json`), with parsing, audio
+  offset, section cues, long-hair timing, and completion sounds data-driven.
 
 ## Current bundled fixtures
 

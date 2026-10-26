@@ -4,17 +4,19 @@ Every file in this folder is original, public domain (CC0 1.0), or under the
 Pixabay Content License (free for use in apps, no attribution required).
 Attribution is not required, but the authors are credited here.
 
-The menu interface sounds are original. `confirm` (Play), `back`,
-`level_start`, `resume`, and `exit_to_levels` are sitar phrases in the menu music's key, synthesized by
-`tool/sfx/synth_sitar.py`; `tap`, `denied`, and `result_line` are
-synthesized by `tool/sfx/synth_ui_sounds.py` as one family (one timbre, C major, instant
-attack, 2–6 kHz body; errors low-mid), played on press with slight runtime
-pitch and volume variation:
+The menu interface sounds are original: a synthesized sitar in the menu
+music's key. `confirm` (Play), `back`, `level_start`, `resume`, and
+`exit_to_levels` are phrases; `tap`, `denied`, `result_line`, and
+`level_pick` are short plucks and strums; `step_1`–`step_8` are the rungs of
+the onboarding's rising run. All are made by `tool/sfx` from the recipes in
+`tool/sfx/synth/catalog.py`, reproducibly, and installed with:
 
 ```sh
-python3 tool/sfx/synth_ui_sounds.py build/sfx   # needs numpy
-ffmpeg -i build/sfx/tap.wav assets/sfx/ui/tap.flac   # per file
+tool/setup.sh
+tool/.venv/bin/python tool/sfx/synth_sounds.py install --all
 ```
+
+See [tool/sfx/README.md](../../tool/sfx/README.md).
 
 | File | Source | Author |
 | --- | --- | --- |
